@@ -38,4 +38,20 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
 
-Steps for downloading the data and running each script will be added as the analysis is built.
+## Getting the data
+
+Most data downloads with one command:
+
+```bash
+.venv/bin/python scripts/01_download_data.py
+```
+
+One dataset has to be downloaded by hand, because its archive has no direct download link:
+
+1. Open the [IM3 Open Source Data Center Atlas](https://data.msdlive.org/records/qxpk8-yae09) on MSD-LIVE (version v2026.11.02).
+2. Download the data files and save the zip as `data/raw/pnnl_datacenter_atlas/DataCenters.zip`.
+3. Unzip it in that folder.
+
+`data/raw/SOURCES.md` lists every dataset with its version, download date and license.
+
+Steps for running each analysis script will be added as the analysis is built.

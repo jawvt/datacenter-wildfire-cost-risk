@@ -72,7 +72,7 @@ has gaps; PSPS data varies by utility; dollar figures depend on assumptions.
 
 ## Language
 Use plan american english to write any thing that I dont write. 
-No dashes ("-", "–", "—") in the README or other public prose; code commands are the only exception.
+No em dashes ("—") in the README, commit messages or other written text. Regular hyphens are fine.
 
 ## Git
 GitHub repo: jawvt/datacenter-wildfire-cost-risk. No "Co-Authored-By: Claude" lines or other Claude
