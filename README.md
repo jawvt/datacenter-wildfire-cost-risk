@@ -1,0 +1,41 @@
+# Data Center Wildfire Cost Risk
+
+How exposed are California's data centers to wildfire, and what does that exposure cost each year?
+
+Wildfire can hurt a data center in two ways:
+
+1. **Direct:** fire, embers or smoke reach the site.
+2. **Indirect:** the utility cuts power during fire weather to keep its lines from starting a fire. This is called a Public Safety Power Shutoff (PSPS). The site then runs on backup generators.
+
+Our working idea is that few data centers face flames, but more face power shutoffs. This project tests that idea and puts a dollar figure on each risk, for every facility and every operator.
+
+**Status:** in progress. The first pass covers PG&E's service area in Northern and Central California.
+
+## How the costs are measured
+
+**Fire damage per year** = chance the site burns in a year × value of the site × share of that value lost in a fire.
+This follows the same approach as FEMA's National Risk Index.
+
+**Shutoff cost per year** = shutoffs per year × hours per shutoff × megawatts × cost per megawatt hour on backup power.
+
+Some of these inputs can't be observed directly. For those, the project uses a low, a middle and a high value, and reports the results as a range.
+
+## What's in this repository
+
+* `scripts/` holds the analysis as numbered Python scripts.
+* `data/raw/` holds the downloaded data, which is never edited. It isn't stored in git. `data/raw/SOURCES.md` lists where each file comes from.
+* `data/clean/` holds the cleaned layers the scripts produce. It isn't stored in git either.
+* `outputs/` holds tables and charts.
+* `maps/` holds the final maps.
+* `notes/` holds the decision log and working notes.
+
+## How to run it
+
+Set up Python with these two commands:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+Steps for downloading the data and running each script will be added as the analysis is built.

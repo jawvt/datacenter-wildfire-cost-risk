@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Data: too large for git. Rebuild with the scripts; sources are listed in data/raw/SOURCES.md
+data/raw/*
+!data/raw/SOURCES.md
+data/clean/*
+!data/clean/.gitkeep
+
+# OS / editor
+.DS_Store
+.claude/settings.local.json
