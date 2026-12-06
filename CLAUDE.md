@@ -75,5 +75,5 @@ Use plan american english to write any thing that I dont write.
 No em dashes ("—") in the README, commit messages or other written text. Regular hyphens are fine.
 
 ## Git
-GitHub repo: jawvt/datacenter-wildfire-cost-risk. No "Co-Authored-By: Claude" lines or other Claude
+GitHub repo: jawvt/datacenter-wildfire-cost-risk. Push to GitHub after every commit. No "Co-Authored-By: Claude" lines or other Claude
 attribution in commits or pull requests.
