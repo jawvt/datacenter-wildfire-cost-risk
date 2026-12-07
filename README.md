@@ -15,6 +15,7 @@ Our working idea was that few data centers face flames, but more face power shut
 
 Almost none of the data center capacity in the study area sits in a fire hazard zone or lost power in a mapped shutoff. Expected wildfire cost is about $66,000 a year across $11.8 billion of facilities (middle case), and five sites at the wildland edge carry 92% of it. The first half of the working idea holds (few face flames); the second does not (no site lost power in the 21 mapped shutoffs from 2021 to 2026).
 
+* [Project summary (PDF)](outputs/project_summary.pdf): the problem, method and every finding in one document
 * [One-page summary](outputs/summary.md)
 * [Method note](outputs/method_note.md): data, steps, assumptions and limitations
 * Maps: [statewide hazard](maps/1_statewide_hazard.png), [Bay Area shutoffs](maps/2_bay_area_shutoffs.png), [expected annual cost](maps/3_expected_cost.png)
@@ -81,6 +82,7 @@ Run the scripts in order from the project folder:
 .venv/bin/python scripts/07_validate.py            # check direct loss against FEMA's National Risk Index
 .venv/bin/python scripts/08_spot_check_maps.py     # review maps on aerial photos for the 5 spot-check sites
 .venv/bin/python scripts/09_deliverables.py        # final maps and exposure tables
+.venv/bin/python scripts/10_project_report.py      # full project summary as a PDF
 ```
 
 Tables are written to `outputs/tables/`. The 2019 and 2020 shutoffs exist only as PDF reports, so they were read by hand; the result is in `config/psps_2018_2020_review.csv`. Every dollar input, with its source, is in `config/pricing_inputs.csv`. Every choice behind them is logged in `notes/decisions.md`.
