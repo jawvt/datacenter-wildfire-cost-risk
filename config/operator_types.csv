@@ -1,10 +1,13 @@
 operator,facility_type,note
+Stanford University,academic,
+Yosemite Community College District,academic,
 Amazon Web Services,cloud,
 Microsoft,cloud,
-CoreSite,colocation,
-Csquare,colocation,
 Cologix,colocation,
 Colovore,colocation,
+CoreSite,colocation,
+Csquare,colocation,
+Data Canopy,colocation,
 DataBank,colocation,
 Digital Realty,colocation,
 Digital West,colocation,
@@ -15,20 +18,16 @@ Evocative,colocation,
 Hurricane Electric,colocation,Also an internet backbone provider
 Lumen Technologies,colocation,Telecom company that also sells colocation
 NTT,colocation,
-Ntirety,colocation,Managed hosting
 OpenColo,colocation,
-Petadata,colocation,Check: small provider
 Prime,colocation,Prime Data Centers
 QTS,colocation,
-SV Colo,colocation,
+Rackspace,colocation,Managed hosting
 STACK Infrastructure,colocation,
+SV Colo,colocation,
+StratCap,colocation,Wholesale: building leased to a wireless carrier
 Vantage Data Centers,colocation,
 XO (Verizon),colocation,Telecom company
-e360,enterprise,Check: IT services company
 Dell,enterprise,Company's own data center
-Forescout Technologies,enterprise,Company's own server room or data center
 Kaiser Permanente,enterprise,Company's own data center
 PG&E,enterprise,Company's own data center
-QES Computers,enterprise,Check: may be a computer shop rather than a data center
-Yosemite Community College District,academic,
 Unknown,unknown,

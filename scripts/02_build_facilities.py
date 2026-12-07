@@ -5,7 +5,8 @@ Steps (each one follows a logged decision in notes/decisions.md):
    plus every utility whose border is at least half shared with PG&E (this brings in SMUD, Roseville
    and Palo Alto), plus Alameda and the Port of Oakland, whose borders are mostly Bay shoreline.
    (Decisions 6, 8 and 13)
-2. Keep atlas records whose location falls inside the study area.
+2. Keep atlas records whose location falls inside the study area, minus records checked by hand
+   and found not to be data centers (config/excluded_records.csv). (Decision 14)
 3. Tag each record with its utility, ignoring PWRPA. (Decision 9)
 4. Clean operator names using config/operator_names.csv and config/operator_fill.csv. (Decision 11)
 5. Merge records into sites. (Decision 10)
@@ -253,7 +254,13 @@ def main() -> None:
     ca = load_atlas()
     inside = ca.geometry.representative_point().within(study)
     print(f"Atlas records in California: {len(ca)}; inside study area: {inside.sum()}")
-    df = ca[inside].copy()
+    excluded = pd.read_csv(CONFIG / "excluded_records.csv", dtype=str)
+    drop = ca.id.isin(excluded.atlas_id)
+    unknown_ids = set(excluded.atlas_id) - set(ca.id)
+    if unknown_ids:
+        raise ValueError(f"Excluded ids not in atlas: {unknown_ids}")
+    print(f"Excluded after review (not data centers): {(inside & drop).sum()}")
+    df = ca[inside & ~drop].copy()
     df = clean_operators(df)
     df = gpd.GeoDataFrame(df, geometry="geometry", crs=CRS)
     df = tag_utility(df, u)
