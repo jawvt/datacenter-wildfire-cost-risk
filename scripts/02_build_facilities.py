@@ -13,7 +13,9 @@ Steps (each one follows a logged decision in notes/decisions.md):
      * Outlines (buildings and campuses) within 50 m of each other merge if their operators match
        or one is Unknown.
      * A single point merges into the nearest site within 300 m that has the same operator.
-6. Write the cleaned layers and a review package (table plus maps) for checking every merge by hand.
+6. Replace a point-only site's location with a building outline where one was identified by hand
+   (config/site_outline_overrides.csv). The record stays a point for the MW rules. (Decision 33)
+7. Write the cleaned layers and a review package (table plus maps) for checking every merge by hand.
 
 Run from the project root:
     .venv/bin/python scripts/02_build_facilities.py
@@ -248,6 +250,23 @@ def review_maps(records: gpd.GeoDataFrame, sites: gpd.GeoDataFrame, misses: pd.D
         plt.close(fig)
 
 
+def apply_outline_overrides(sites: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+    """Use a hand-identified building outline as the site's shape (for hazard and shutoff measures)."""
+    from shapely import wkt
+
+    ov = pd.read_csv(CONFIG / "site_outline_overrides.csv", dtype=str)
+    sites = sites.copy()
+    sites["location_note"] = None
+    for _, o in ov.iterrows():
+        hit = sites.atlas_ids.str.split(", ").apply(lambda ids: o.atlas_id in ids)
+        if hit.sum() != 1:
+            raise ValueError(f"Outline override {o.atlas_id} matches {hit.sum()} sites")
+        shape = gpd.GeoSeries([wkt.loads(o.wkt_epsg4326)], crs=4326).to_crs(CRS).iloc[0]
+        sites.loc[hit, "geometry"] = shape
+        sites.loc[hit, "location_note"] = f"Outline from OSM way {o.osm_way} ({o.address}); see config"
+    return sites
+
+
 def main() -> None:
     u = load_utilities()
     study = build_study_area(u)
@@ -265,6 +284,7 @@ def main() -> None:
     df = gpd.GeoDataFrame(df, geometry="geometry", crs=CRS)
     df = tag_utility(df, u)
     records, sites = build_sites(df)
+    sites = apply_outline_overrides(sites)
     misses = near_misses(sites)
 
     CLEAN.mkdir(parents=True, exist_ok=True)
