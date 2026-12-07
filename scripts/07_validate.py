@@ -7,6 +7,8 @@ Method (decision 40 in notes/decisions.md):
   the tract. Also reported: FEMA's rate for a building in the exposed part of the tract
   (annual frequency x loss ratio, WFIR_AFREQ x WFIR_HLRB).
 * Our rate = direct expected annual loss / facility value, per $1M, for each case.
+* Sites where our rate is zero in every case and FEMA's is under $0.10 per $1M a year are labeled
+  "both near zero" rather than "above our high".
 * Compared three ways: whether FEMA's rate falls inside our low to high range, rank agreement
   (Spearman), and total dollars if FEMA's tract rates were applied to our middle facility values.
 
@@ -26,6 +28,7 @@ TABLES = ROOT / "outputs/tables"
 
 CRS = 3310
 CASES = ["low", "mid", "high"]
+NEAR_ZERO_PER_1M = 0.10
 NRI_COLS = ["TRACTFIPS", "BUILDVALUE", "WFIR_AFREQ", "WFIR_HLRB", "WFIR_EXPB", "WFIR_EALB", "WFIR_RISKR"]
 
 
@@ -49,6 +52,8 @@ def compare(sites: gpd.GeoDataFrame, tracts: gpd.GeoDataFrame) -> pd.DataFrame:
     d["nri_vs_range"] = "inside"
     d.loc[d.nri_usd_per_1m_tract < d.ours_usd_per_1m_low, "nri_vs_range"] = "below our low"
     d.loc[d.nri_usd_per_1m_tract > d.ours_usd_per_1m_high, "nri_vs_range"] = "above our high"
+    d.loc[(d.ours_usd_per_1m_high == 0) & (d.nri_usd_per_1m_tract < NEAR_ZERO_PER_1M),
+          "nri_vs_range"] = "both near zero"
     d["nri_rank"] = d.nri_usd_per_1m_tract.rank(ascending=False, method="min")
     d["our_rank_mid"] = d.ours_usd_per_1m_mid.rank(ascending=False, method="min")
     d["nri_usd_on_our_value"] = d.nri_usd_per_1m_tract * d.value_usd_mid / 1e6

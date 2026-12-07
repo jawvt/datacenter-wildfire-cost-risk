@@ -4,7 +4,10 @@ Method (decision 39 in notes/decisions.md; inputs and sources in config/pricing_
 * Direct (fire reaching the site), FEMA National Risk Index structure:
       expected annual loss = burn probability x facility value x loss ratio
   Facility value = IT MW x value per IT MW (building, power and cooling; no servers).
-  Burn probability: at the site (low), mean within 1 km (middle), mean within 5 km (high).
+  Burn probability: at the site (low), mean within 1 km (middle), mean within 5 km (high). A ring's
+  mean counts only if a fire hazard zone (Moderate or higher) lies within that ring; otherwise the
+  next smaller ring that qualifies is used, down to the site itself (decision 42). This keeps burn
+  probability that the USFS layer assigns to farm fields and vacant lots from driving the result.
 * Indirect (power shutoffs):
       shutoff cost per year = shutoff hours per year x whole-building MW x net backup cost per MWh
   Net backup cost = diesel gallons per MWh x diesel price + generator wear - grid energy not bought.
@@ -28,6 +31,17 @@ TABLES = ROOT / "outputs/tables"
 
 CASES = ["low", "mid", "high"]
 BP_ZONE = {"low": "bp_site", "mid": "bp_1km", "high": "bp_5km"}
+# Burn probability zones, largest first, with the radius a fire hazard zone must fall within.
+ZONE_RADIUS_M = {"bp_5km": 5000, "bp_1km": 1000, "bp_site": 0}
+
+
+def bp_zone(target: str, dist_fhsz_m: float) -> str:
+    """Largest zone no bigger than the case's target whose ring holds a fire hazard zone."""
+    zones = list(ZONE_RADIUS_M)
+    for z in zones[zones.index(target):]:
+        if z == "bp_site" or dist_fhsz_m <= ZONE_RADIUS_M[z]:
+            return z
+    return "bp_site"
 
 
 def load_inputs() -> dict:
@@ -46,7 +60,8 @@ def price(sites: gpd.GeoDataFrame, inputs: dict) -> gpd.GeoDataFrame:
         backup = (x["diesel_gal_per_mwh"] * x["diesel_usd_per_gal"] + x["generator_om_usd_per_mwh"]
                   - x["avoided_grid_usd_per_mwh"])
         out[f"value_usd_{c}"] = out[f"it_mw_{c}"] * x["value_per_it_mw"]
-        out[f"burn_prob_{c}"] = out[BP_ZONE[c]]
+        out[f"burn_prob_zone_{c}"] = [bp_zone(BP_ZONE[c], d) for d in out.dist_fhsz_any_m]
+        out[f"burn_prob_{c}"] = [out.at[i, z] for i, z in out[f"burn_prob_zone_{c}"].items()]
         out[f"direct_usd_{c}"] = out[f"burn_prob_{c}"] * out[f"value_usd_{c}"] * x["loss_ratio"]
         out[f"backup_usd_per_mwh_{c}"] = backup
         out[f"psps_usd_{c}"] = out[f"psps_hours_per_year_{c}"] * out[f"facility_mw_{c}"] * backup
@@ -72,8 +87,9 @@ def main() -> None:
     TABLES.mkdir(parents=True, exist_ok=True)
     out.to_file(CLEAN / "sites_cost.gpkg", driver="GPKG")
     cols = ["site_id", "operator", "owner", "names", "county", "utility", "fhsz_class", "wui_class",
-            "dist_very_high_m", "dist_hftd_m"] + \
-        [f"{m}_{c}" for c in CASES for m in ["it_mw", "facility_mw", "value_usd", "burn_prob", "direct_usd",
+            "dist_very_high_m", "dist_fhsz_any_m", "dist_hftd_m"] + \
+        [f"{m}_{c}" for c in CASES for m in ["it_mw", "facility_mw", "value_usd", "burn_prob_zone", "burn_prob",
+                                              "direct_usd",
                                               "psps_hours_per_year", "psps_usd", "total_usd",
                                               "usd_per_1m_value"]]
     out[cols].sort_values("total_usd_mid", ascending=False).to_csv(TABLES / "site_cost.csv", index=False,
@@ -84,6 +100,8 @@ def main() -> None:
     # Summary
     print("Net backup cost per MWh: " + ", ".join(f"{c} ${out[f'backup_usd_per_mwh_{c}'].iloc[0]:,.0f}"
                                                   for c in CASES))
+    for c in CASES:
+        print(f"Burn probability zone used, {c}: {out[f'burn_prob_zone_{c}'].value_counts().to_dict()}")
     print(f"\n{len(out)} sites. Totals per year:")
     for c in CASES:
         v, d, p, t = (out[f"{m}_{c}"].sum() for m in ["value_usd", "direct_usd", "psps_usd", "total_usd"])

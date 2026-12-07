@@ -6,6 +6,8 @@ Measures (decisions 28 to 32 in notes/decisions.md), all taken from the site's b
   or local (LRA) land. Sites touching no zone are "Not zoned".
 * Wildland-urban interface (WUI25_1): whether the site touches Interface, Intermix or Influence Zone.
 * Distance to the nearest Very High FHSZ (state or local land), in meters. 0 = inside.
+* Distance to the nearest FHSZ of any class (Moderate, High or Very High). Used in pricing to tell
+  wildland-adjacent sites from sites on urban or farm land (decision 42).
 * Distance to the nearest fire perimeter since 1950, its name and year, and the number of fires
   since 1950 within 5 km.
 * USFS Wildfire Risk to Communities rasters: burn probability at the site, mean within 1 km and
@@ -147,6 +149,8 @@ def main() -> None:
         fhsz_at_sites(sites, fhsz),
         wui_at_sites(sites, wui),
         nearest(sites, very_high, ["SRA"], "dist_very_high_m").rename(columns={"SRA": "nearest_very_high_land"}),
+        nearest(sites, fhsz[fhsz.FHSZ >= 1], ["FHSZ"], "dist_fhsz_any_m").rename(
+            columns={"FHSZ": "nearest_fhsz_code"}),
         nearest(sites, perims, ["FIRE_NAME", "YEAR_", "GIS_ACRES"], "dist_past_fire_m").rename(
             columns={"FIRE_NAME": "nearest_fire_name", "YEAR_": "nearest_fire_year",
                      "GIS_ACRES": "nearest_fire_acres"}),
@@ -164,7 +168,7 @@ def main() -> None:
     wui.to_file(CLEAN / "wui_study_area.gpkg", driver="GPKG")
 
     cols = ["site_id", "operator", "names", "county", "utility", "it_mw_mid", "fhsz_class", "fhsz_land",
-            "wui_flag", "wui_class", "dist_very_high_m", "nearest_very_high_land", "dist_past_fire_m",
+            "wui_flag", "wui_class", "dist_very_high_m", "nearest_very_high_land", "dist_fhsz_any_m", "dist_past_fire_m",
             "nearest_fire_name", "nearest_fire_year", "nearest_fire_acres", f"fires_since_{FIRE_SINCE}_within_5km"] + \
         [f"{k}_{z}" for k in RASTERS for z in RASTER_ZONES[k]]
     table = out[cols].sort_values("dist_very_high_m")

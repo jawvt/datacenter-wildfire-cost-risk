@@ -1,65 +1,65 @@
 site_id,operator,names,county,it_mw_mid,TRACTFIPS,WFIR_RISKR,nri_exposed_share,nri_usd_per_1m_tract,nri_usd_per_1m_exposed,ours_usd_per_1m_low,ours_usd_per_1m_mid,ours_usd_per_1m_high,nri_vs_range,nri_rank,our_rank_mid,direct_usd_mid,nri_usd_on_our_value
 S013,Digital West,Digital West Data Center,San Luis Obispo County,2.5,06079011505,Relatively High,0.111853,312.442,2690.52,5.2711,510.193,4743.96,inside,1,1,16963.9,10388.7
-S064,Yosemite Community College District,Modesto Junior College West Data Center,Stanislaus County,0.475438,06099000602,No Rating,0,0,0,0,92.966,986.025,inside,48,2,587.854,0
-S007,NTT,RagingWire CA1; RagingWire CA2,Sacramento County,38.7,06067007019,Very Low,0.0143027,0.0343264,64.3028,5.82729,69.799,454.563,below our low,8,3,35926.2,17.6681
-S003,Hurricane Electric,Hurricane Electric Fremont 2,Alameda County,14.3213,06001441503,Very Low,0.0112678,0.0385687,264.72,1,56.2568,1868.16,below our low,6,4,10715.4,7.34632
-S004,XO (Verizon),XO Fremont,Alameda County,5.19982,06001441503,Very Low,0.0112678,0.0385687,264.72,0.6,39.38,1878.83,below our low,6,5,2723.42,2.66732
-S036,Equinix,Equinix SV1; Equinix SV10; Equinix SV11; Equinix SV5,Santa Clara County,51.1208,06085512032,Relatively Moderate,0.0341432,48.8863,1482.73,0.494054,29.8893,3328.37,inside,2,6,20321.9,33238.1
-S009,QTS,QTS Sacramento,Sacramento County,7.12607,06067007019,Very Low,0.0143027,0.0343264,64.3028,1,26.0738,429.174,below our low,8,7,2471.19,3.25334
-S058,Stanford University,Northwest Data Center and Communications Hub,Santa Clara County,0.801589,06085511608,Relatively Low,0.00858781,0.0252341,183.249,8.03048,23.6681,419.555,below our low,12,8,252.329,0.269024
-S005,Kaiser Permanente,Kaiser Data Center,Napa County,12.8615,06055201005,Relatively Low,0.0147871,1.10617,302.945,1.01879,21.4215,1082.69,inside,3,9,3664.32,189.218
-S024,DataBank,DataBank Santa Clara SFO1,Santa Clara County,2.11588,06085505010,Very Low,0.00732197,0.0219659,3,1,20.1779,41.5813,below our low,13,10,567.831,0.618148
-S025,Dell,Dell 350 Holger Way,Santa Clara County,3.57758,06085505015,No Rating,0,0,0,1,13.6259,59.7429,below our low,48,11,648.346,0
-S063,PG&E,PG&E Datacenter,Solano County,4.36673,06095252402,Very Low,0.0273936,0.204999,275.558,0,9.80797,686.97,inside,4,12,569.622,11.9058
-S006,EdgeConneX,Edgeconnex Data Center,Sacramento County,2.31637,06067009010,No Rating,0,0,0,0,9.70249,1379.29,inside,48,13,298.912,0
-S037,Equinix,Equinix SV4,Santa Clara County,9.66793,06085504602,Very Low,0.0143786,0.0422291,105.738,1.00195,9.31798,28.0639,below our low,5,14,1198.14,5.42996
-S008,NTT,RagingWire CA3,Sacramento County,14,06067007019,Very Low,0.0143027,0.0343264,64.3028,0.769231,9.24697,399.063,below our low,8,15,1721.79,6.39157
-S002,Hurricane Electric,Hurricane Electric Fremont 1,Alameda County,2.65777,06001441525,Very Low,0.00142166,0.00426499,3,1,7.63096,1775.25,below our low,20,16,269.742,0.15076
-S040,Equinix,Equinix San Jose SV3,Santa Clara County,8.66572,06085504322,No Rating,0,0,0,0,3.35684,182.276,inside,48,17,386.89,0
-S017,CoreSite,CoreSite SV2,Santa Clara County,7.10581,06085505006,Very Low,0.00845203,0.0253561,3,0,2.7638,42.3019,inside,11,18,261.199,2.39633
-S039,Equinix,Equinix SV8,Santa Clara County,0.95083,06085511302,No Rating,0,0,0,0,2.39466,186.935,inside,48,19,30.283,0
-S012,Digital Realty,Digital Realty San Francisco SFO10,San Francisco County,8.28516,06075023300,No Rating,0,0,0,0,2.10312,67.5331,inside,48,20,231.748,0
-S021,Csquare,Csquare SFO2,Santa Clara County,6,06085505010,Very Low,0.00732197,0.0219659,3,0,1.44617,28.5153,inside,13,21,115.404,1.75288
-S038,Equinix,Equinix SV6,Santa Clara County,1.71277,06085504807,No Rating,0,0,0,0,0.961541,22.5299,inside,48,22,21.9038,0
-S052,QTS,QTS Santa Clara 1,Santa Clara County,2.50723,06085505010,Very Low,0.00732197,0.0219659,3,0,0.525599,24.4853,inside,13,23,17.5267,0.732478
-S053,QTS,QTS Santa Clara 2,Santa Clara County,2.90807,06085505010,Very Low,0.00732197,0.0219659,3,0,0.35388,23.0736,inside,13,24,13.6871,0.849582
-S011,Digital Realty,360 Spear Street Data Center; 365 Main Street Data Center,San Francisco County,5.84003,06075061505,No Rating,0,0,0,0,0.291564,0.691922,inside,48,25,22.6465,0
-S062,Vantage Data Centers,Vantage Santa Clara CA2,Santa Clara County,54.5032,06085505202,Very Low,0.000218185,0.000654555,3,0,0.220293,1.65076,inside,21,26,159.689,0.474482
-S047,Microsoft,Microsoft,Santa Clara County,13.1668,06085505202,Very Low,0.000218185,0.000654555,3,0,0.21936,1.39026,inside,21,27,38.414,0.114625
-S026,Digital Realty,Digital Realty Silicon Valley SC1,Santa Clara County,32.0998,06085505202,Very Low,0.000218185,0.000654555,3,0,0.218218,1.91025,inside,21,28,93.1633,0.279447
-S015,Cologix,Cologix Santa Clara SV1 Data Center,Santa Clara County,6.3747,06085505202,Very Low,0.000218185,0.000654555,3,0,0.162385,2.77938,inside,21,29,13.7676,0.0554955
-S033,Digital Realty,Digital Realty Silicon Valley SJC37; Silicon Valley SJC31,Santa Clara County,59.5821,06085505202,Very Low,0.000218185,0.000654555,3,0,0.161304,4.96128,inside,21,30,127.824,0.518697
-S059,StratCap,,Santa Clara County,1.49038,06085505007,No Rating,0,0,0,0,0.12711,8.63921,inside,48,31,2.51958,0
-S028,Digital Realty,Digital Realty Silicon Valley SJC11,Santa Clara County,3.47847,06085505202,Very Low,0.000218185,0.000654555,3,0,0.11148,6.42159,inside,21,32,5.15749,0.0302821
-S057,SV Colo,SV Colo,Santa Clara County,4.55943,06085505202,Very Low,0.000218185,0.000654555,3,0,0.09797,2.15607,inside,21,33,5.94095,0.0396925
-S056,STACK Infrastructure,STACK SVY02,Santa Clara County,48,06085505202,Very Low,0.000218185,0.000654555,3,0,0.0677834,1.40556,inside,21,34,43.2729,0.417868
-S048,NTT,,Santa Clara County,5.94514,06085504323,No Rating,0,0,0,0,0.0453025,610.304,inside,48,35,3.58208,0
-S044,Lumen Technologies,Lumen,Santa Clara County,1.25152,06085505202,Very Low,0.000218185,0.000654555,3,0,0.0222058,7.04486,inside,21,36,0.36962,0.0108952
-S045,Lumen Technologies,Lumen Santa Clara,Santa Clara County,2.0087,06085505202,Very Low,0.000218185,0.000654555,3,0,0.0219287,6.90548,inside,21,37,0.585842,0.0174869
-S061,Vantage Data Centers,,Santa Clara County,64,06085505202,Very Low,0.000218185,0.000654555,3,0,0.0174017,6.56601,inside,21,38,14.8123,0.557157
-S016,Colovore,Colovore,Santa Clara County,1.90892,06085505202,Very Low,0.000218185,0.000654555,3,0,0.0173731,6.86228,inside,21,39,0.441079,0.0166183
-S032,Digital Realty,Digital Realty Silicon Valley SJC34,Santa Clara County,10.2109,06085505202,Very Low,0.000218185,0.000654555,3,0,0.0165647,7.62887,inside,21,40,2.24958,0.0888922
-S020,Csquare,Csquare SFO1,Santa Clara County,13.9142,06085505202,Very Low,0.000218185,0.000654555,3,0,0.016485,6.3002,inside,21,41,3.0507,0.121131
-S027,Digital Realty,Digital Realty Silicon Valley SJC10; Digital Realty Silicon Valley SJC15,Santa Clara County,6.45227,06085505202,Very Low,0.000218185,0.000654555,3,0,0.0160386,6.31127,inside,21,42,1.37635,0.0561707
-S060,Vantage Data Centers,,Santa Clara County,40.5694,06085505202,Very Low,0.000218185,0.000654555,3,0,0.0152902,7.94227,inside,21,43,8.25019,0.35318
-S051,Prime,Prime Santa Clara,Santa Clara County,12.4112,06085505202,Very Low,0.000218185,0.000654555,3,0,0.0142739,5.84406,inside,21,44,2.35618,0.108047
-S018,CoreSite,CoreSite SV3; CoreSite SV4; CoreSite SV5; CoreSite SV6; CoreSite SV7; CoreSite SV8; CoreSite SV9,Santa Clara County,87.5126,06085505202,Very Low,0.000218185,0.000654555,3,0,0.0138655,10.7158,inside,21,45,16.1383,0.761848
-S055,STACK Infrastructure,STACK Infrastructure; Stack Infrastructure,Santa Clara County,14.703,06085504322,No Rating,0,0,0,0,0.00980251,465.724,inside,48,46,1.91688,0
-S043,Evocative,Santa Clara Data Center (SJC3),Santa Clara County,1.97765,06085505202,Very Low,0.000218185,0.000654555,3,0,0.0095457,8.00281,inside,21,47,0.251078,0.0172166
-S023,Csquare,Csquare SFO4,Santa Clara County,4.70373,06085505202,Very Low,0.000218185,0.000654555,3,0,0.0089824,6.75137,inside,21,48,0.561936,0.0409487
-S041,Equinix,Equinix Santa Clara SV2,Santa Clara County,6.40789,06085505202,Very Low,0.000218185,0.000654555,3,0,0.00827533,8.77066,inside,21,49,0.705264,0.0557844
-S029,Digital Realty,Digital Realty Silicon Valley SJC16,Santa Clara County,3.35815,06085505202,Very Low,0.000218185,0.000654555,3,0,0.00751034,6.12199,inside,21,50,0.335438,0.0292347
-S022,Csquare,Csquare SFO3,Santa Clara County,5.62597,06085505202,Very Low,0.000218185,0.000654555,3,0,0.00731778,8.23299,inside,21,51,0.547556,0.0489774
-S050,OpenColo,OpenColo,Santa Clara County,5.17265,06085505202,Very Low,0.000218185,0.000654555,3,0,0.00601676,9.20953,inside,21,52,0.41393,0.0450309
-S014,Amazon Web Services,Amazon,Santa Clara County,40.5136,06085505010,Very Low,0.00732197,0.0219659,3,0,0.00453951,23.5255,inside,13,53,2.44603,11.8359
-S042,Evocative,Evocative Santa Clara SJC11,Santa Clara County,4.06234,06085505010,Very Low,0.00732197,0.0219659,3,0,0.0037807,23.888,inside,13,54,0.204268,1.1868
-S030,Digital Realty,Digital Realty Silicon Valley SJC29,Santa Clara County,3.12915,06085505202,Very Low,0.000218185,0.000654555,3,0,0.00255356,6.57921,inside,21,55,0.106273,0.0272411
-S031,Digital Realty,Digital Realty Silicon Valley SJC30,Santa Clara County,3.83489,06085505202,Very Low,0.000218185,0.000654555,3,0,0.00252698,9.22046,inside,21,56,0.128886,0.033385
-S046,Lumen Technologies,Lumen Sunnyvale 1,Santa Clara County,6.09398,06085508708,No Rating,0,0,0,0,0.00204942,9.39002,inside,48,57,0.166105,0
-S010,Data Canopy,,San Francisco County,4.3,06075018000,No Rating,0,0,0,0,0.00160782,0.663952,inside,48,58,0.0919512,0
-S049,NTT,NTT Silicon Valley SV1 Data Center; NTT Silicon Valley data center campus,Santa Clara County,16,06085505202,Very Low,0.000218185,0.000654555,3,0,0.00148773,4.06934,inside,21,59,0.316588,0.139289
-S001,Digital Realty,Digital Realty,Alameda County,2.53403,06001982000,No Rating,0,0,0,0,0.000863519,2.19487,inside,48,60,0.0291028,0
-S054,Rackspace,,Santa Clara County,8.05895,06085500901,No Rating,0,0,0,0,0.000701834,4.17545,inside,48,61,0.0752255,0
-S019,CoreSite,San Jose Colocation Center,Santa Clara County,28,06085500800,No Rating,0,0,0,0,0.000560829,3.65243,inside,48,62,0.208853,0
-S034,EdgeCore,EdgeCore Silicon Valley,Santa Clara County,33.2074,06085505010,Very Low,0.00732197,0.0219659,3,0,9.14721e-05,16.7113,inside,13,63,0.0403994,9.70144
-S035,Equinix,Equinix SV14; Equinix SV15; Equinix SV16; Equinix SV17,Santa Clara County,10.0443,06085508708,No Rating,0,0,0,0,3.53996e-15,11.9067,inside,48,64,4.72902e-13,0
+S003,Hurricane Electric,Hurricane Electric Fremont 2,Alameda County,14.3213,06001441503,Very Low,0.0112678,0.0385687,264.72,1,56.2568,1868.16,below our low,6,2,10715.4,7.34632
+S004,XO (Verizon),XO Fremont,Alameda County,5.19982,06001441503,Very Low,0.0112678,0.0385687,264.72,0.6,39.38,1878.83,below our low,6,3,2723.42,2.66732
+S036,Equinix,Equinix SV1; Equinix SV10; Equinix SV11; Equinix SV5,Santa Clara County,51.1208,06085512032,Relatively Moderate,0.0341432,48.8863,1482.73,0.494054,29.8893,3328.37,inside,2,4,20321.9,33238.1
+S058,Stanford University,Northwest Data Center and Communications Hub,Santa Clara County,0.801589,06085511608,Relatively Low,0.00858781,0.0252341,183.249,8.03048,24.0914,419.555,below our low,12,5,256.842,0.269024
+S005,Kaiser Permanente,Kaiser Data Center,Napa County,12.8615,06055201005,Relatively Low,0.0147871,1.10617,302.945,1.01879,21.4215,1082.69,inside,3,6,3664.32,189.218
+S007,NTT,RagingWire CA1; RagingWire CA2,Sacramento County,38.7,06067007019,Very Low,0.0143027,0.0343264,64.3028,5.82729,17.4819,58.2729,below our low,8,7,8998.1,17.6681
+S063,PG&E,PG&E Datacenter,Solano County,4.36673,06095252402,Very Low,0.0273936,0.204999,275.558,0,9.80797,686.97,inside,4,8,569.622,11.9058
+S037,Equinix,Equinix SV4,Santa Clara County,9.66793,06085504602,Very Low,0.0143786,0.0422291,105.738,1.00195,3.00586,10.0195,below our low,5,9,386.503,5.42996
+S025,Dell,Dell 350 Holger Way,Santa Clara County,3.57758,06085505015,No Rating,0,0,0,1,3,10,below our low,48,10,142.745,0
+S009,QTS,QTS Sacramento,Sacramento County,7.12607,06067007019,Very Low,0.0143027,0.0343264,64.3028,1,3,10,below our low,8,11,284.33,3.25334
+S002,Hurricane Electric,Hurricane Electric Fremont 1,Alameda County,2.65777,06001441525,Very Low,0.00142166,0.00426499,3,1,3,1775.25,below our low,20,12,106.045,0.15076
+S024,DataBank,DataBank Santa Clara SFO1,Santa Clara County,2.11588,06085505010,Very Low,0.00732197,0.0219659,3,1,3,10,below our low,13,12,84.4237,0.618148
+S008,NTT,RagingWire CA3,Sacramento County,14,06067007019,Very Low,0.0143027,0.0343264,64.3028,0.769231,2.30769,7.69231,below our low,8,14,429.692,6.39157
+S048,NTT,,Santa Clara County,5.94514,06085504323,No Rating,0,0,0,0,0,610.304,inside,48,15,0,0
+S046,Lumen Technologies,Lumen Sunnyvale 1,Santa Clara County,6.09398,06085508708,No Rating,0,0,0,0,0,0,both near zero,48,15,0,0
+S047,Microsoft,Microsoft,Santa Clara County,13.1668,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.114625
+S001,Digital Realty,Digital Realty,Alameda County,2.53403,06001982000,No Rating,0,0,0,0,0,0,both near zero,48,15,0,0
+S044,Lumen Technologies,Lumen,Santa Clara County,1.25152,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.0108952
+S043,Evocative,Santa Clara Data Center (SJC3),Santa Clara County,1.97765,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.0172166
+S041,Equinix,Equinix Santa Clara SV2,Santa Clara County,6.40789,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.0557844
+S040,Equinix,Equinix San Jose SV3,Santa Clara County,8.66572,06085504322,No Rating,0,0,0,0,0,182.276,inside,48,15,0,0
+S045,Lumen Technologies,Lumen Santa Clara,Santa Clara County,2.0087,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.0174869
+S042,Evocative,Evocative Santa Clara SJC11,Santa Clara County,4.06234,06085505010,Very Low,0.00732197,0.0219659,3,0,0,0,both near zero,13,15,0,1.1868
+S053,QTS,QTS Santa Clara 2,Santa Clara County,2.90807,06085505010,Very Low,0.00732197,0.0219659,3,0,0,0,both near zero,13,15,0,0.849582
+S050,OpenColo,OpenColo,Santa Clara County,5.17265,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.0450309
+S051,Prime,Prime Santa Clara,Santa Clara County,12.4112,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.108047
+S052,QTS,QTS Santa Clara 1,Santa Clara County,2.50723,06085505010,Very Low,0.00732197,0.0219659,3,0,0,0,both near zero,13,15,0,0.732478
+S054,Rackspace,,Santa Clara County,8.05895,06085500901,No Rating,0,0,0,0,0,0,both near zero,48,15,0,0
+S055,STACK Infrastructure,STACK Infrastructure; Stack Infrastructure,Santa Clara County,14.703,06085504322,No Rating,0,0,0,0,0,465.724,inside,48,15,0,0
+S056,STACK Infrastructure,STACK SVY02,Santa Clara County,48,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.417868
+S057,SV Colo,SV Colo,Santa Clara County,4.55943,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.0396925
+S059,StratCap,,Santa Clara County,1.49038,06085505007,No Rating,0,0,0,0,0,0,both near zero,48,15,0,0
+S060,Vantage Data Centers,,Santa Clara County,40.5694,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.35318
+S061,Vantage Data Centers,,Santa Clara County,64,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.557157
+S062,Vantage Data Centers,Vantage Santa Clara CA2,Santa Clara County,54.5032,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.474482
+S049,NTT,NTT Silicon Valley SV1 Data Center; NTT Silicon Valley data center campus,Santa Clara County,16,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.139289
+S039,Equinix,Equinix SV8,Santa Clara County,0.95083,06085511302,No Rating,0,0,0,0,0,186.935,inside,48,15,0,0
+S032,Digital Realty,Digital Realty Silicon Valley SJC34,Santa Clara County,10.2109,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.0888922
+S035,Equinix,Equinix SV14; Equinix SV15; Equinix SV16; Equinix SV17,Santa Clara County,10.0443,06085508708,No Rating,0,0,0,0,0,0,both near zero,48,15,0,0
+S006,EdgeConneX,Edgeconnex Data Center,Sacramento County,2.31637,06067009010,No Rating,0,0,0,0,0,1379.29,inside,48,15,0,0
+S010,Data Canopy,,San Francisco County,4.3,06075018000,No Rating,0,0,0,0,0,0,both near zero,48,15,0,0
+S011,Digital Realty,360 Spear Street Data Center; 365 Main Street Data Center,San Francisco County,5.84003,06075061505,No Rating,0,0,0,0,0,0,both near zero,48,15,0,0
+S012,Digital Realty,Digital Realty San Francisco SFO10,San Francisco County,8.28516,06075023300,No Rating,0,0,0,0,0,67.5331,inside,48,15,0,0
+S014,Amazon Web Services,Amazon,Santa Clara County,40.5136,06085505010,Very Low,0.00732197,0.0219659,3,0,0,0,both near zero,13,15,0,11.8359
+S015,Cologix,Cologix Santa Clara SV1 Data Center,Santa Clara County,6.3747,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.0554955
+S016,Colovore,Colovore,Santa Clara County,1.90892,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.0166183
+S017,CoreSite,CoreSite SV2,Santa Clara County,7.10581,06085505006,Very Low,0.00845203,0.0253561,3,0,0,42.3019,inside,11,15,0,2.39633
+S018,CoreSite,CoreSite SV3; CoreSite SV4; CoreSite SV5; CoreSite SV6; CoreSite SV7; CoreSite SV8; CoreSite SV9,Santa Clara County,87.5126,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.761848
+S019,CoreSite,San Jose Colocation Center,Santa Clara County,28,06085500800,No Rating,0,0,0,0,0,0,both near zero,48,15,0,0
+S038,Equinix,Equinix SV6,Santa Clara County,1.71277,06085504807,No Rating,0,0,0,0,0,0,both near zero,48,15,0,0
+S020,Csquare,Csquare SFO1,Santa Clara County,13.9142,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.121131
+S022,Csquare,Csquare SFO3,Santa Clara County,5.62597,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.0489774
+S023,Csquare,Csquare SFO4,Santa Clara County,4.70373,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.0409487
+S026,Digital Realty,Digital Realty Silicon Valley SC1,Santa Clara County,32.0998,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.279447
+S027,Digital Realty,Digital Realty Silicon Valley SJC10; Digital Realty Silicon Valley SJC15,Santa Clara County,6.45227,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.0561707
+S028,Digital Realty,Digital Realty Silicon Valley SJC11,Santa Clara County,3.47847,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.0302821
+S029,Digital Realty,Digital Realty Silicon Valley SJC16,Santa Clara County,3.35815,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.0292347
+S030,Digital Realty,Digital Realty Silicon Valley SJC29,Santa Clara County,3.12915,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.0272411
+S031,Digital Realty,Digital Realty Silicon Valley SJC30,Santa Clara County,3.83489,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.033385
+S033,Digital Realty,Digital Realty Silicon Valley SJC37; Silicon Valley SJC31,Santa Clara County,59.5821,06085505202,Very Low,0.000218185,0.000654555,3,0,0,0,both near zero,21,15,0,0.518697
+S034,EdgeCore,EdgeCore Silicon Valley,Santa Clara County,33.2074,06085505010,Very Low,0.00732197,0.0219659,3,0,0,0,both near zero,13,15,0,9.70144
+S021,Csquare,Csquare SFO2,Santa Clara County,6,06085505010,Very Low,0.00732197,0.0219659,3,0,0,0,both near zero,13,15,0,1.75288
+S064,Yosemite Community College District,Modesto Junior College West Data Center,Stanislaus County,0.475438,06099000602,No Rating,0,0,0,0,0,0,both near zero,48,15,0,0

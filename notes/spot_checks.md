@@ -26,6 +26,22 @@ The two "adjust" calls share one cause. They are sites on flat urban or farm lan
 zone within 5 km. Their middle-case loss comes from burn probability that the USFS layer assigns to
 fallow lots and farm fields within the 1 km ring. FEMA rates both tracts Very Low or not rated.
 
+## Outcome of the "adjust" calls (decision 42)
+
+Burn probability rings now count only near wildland: the 1 km mean (middle case) and the 5 km mean
+(high case) are used only where a fire hazard zone (Moderate or higher) lies within that ring;
+otherwise the next smaller ring that qualifies is used, down to the at-site value. The rule applies to
+every site, not just the two checked here.
+
+| | Before | After |
+|---|---|---|
+| Middle total, all sites | $100,600 | $65,600 |
+| High total, all sites | $9.71M | $9.11M |
+| NTT RagingWire CA1 and CA2, middle / high | $35,900 / $309,600 | $9,000 / $39,700 |
+| Yosemite college site, middle / high | $588 / $13,300 | $0 / $0 |
+| Rank agreement with FEMA, middle case | 0.43 | 0.65 |
+| FEMA's tract rates on our middle values | $43,900 | $43,900 |
+
 ## S013 Digital West (San Luis Obispo)
 
 * **Location: pass.** Outline is the building at 3620 Sacramento Dr (decision 33). The other candidate
