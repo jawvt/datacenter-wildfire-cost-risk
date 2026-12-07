@@ -6,7 +6,7 @@ After a download, add or update its row in data/raw/SOURCES.md.
 Run from the project root (all datasets, skipping any already downloaded):
     .venv/bin/python scripts/01_download_data.py
 or name the ones you want:
-    .venv/bin/python scripts/01_download_data.py fhsz perimeters wui usfs
+    .venv/bin/python scripts/01_download_data.py fhsz perimeters wui usfs psps hftd
 
 Heavy download: the USFS rasters come as an 11 GB zip. The script keeps only the 4 rasters the
 analysis uses and deletes the zip after recording its SHA-256.
@@ -22,7 +22,8 @@ import zipfile
 import geopandas as gpd
 import requests
 
-RAW = Path(__file__).resolve().parents[1] / "data" / "raw"
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "raw"
 
 
 def download_cec_utility_areas() -> None:
@@ -235,12 +236,67 @@ def download_usfs_rasters() -> None:
     print(f"USFS rasters: kept {info['kept']}, deleted the {info['zip_bytes'] / 1e9:.1f} GB zip")
 
 
+def download_file(url: str, out_file: Path) -> dict:
+    """Stream one file to disk and return its size and SHA-256."""
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    with requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, stream=True, timeout=600) as r:
+        r.raise_for_status()
+        with open(out_file, "wb") as f:
+            for chunk in r.iter_content(1 << 20):
+                f.write(chunk)
+    return {"url": url, "file": str(out_file.relative_to(RAW)), "bytes": out_file.stat().st_size,
+            "sha256": sha256(out_file), "downloaded_utc": now_utc()}
+
+
+def download_pge_psps() -> None:
+    """PG&E Public Safety Power Shutoff files listed in config/psps_files.csv.
+
+    For each event: the geodatabase of de-energized areas (August 2021 on) and the supplemental
+    Excel tables. For each season: the post-season PSPS data by census tract. All come from
+    PG&E's PSPS page; the file list was built from that page on 2026-12-06.
+    """
+    import pandas as pd
+
+    files = pd.read_csv(ROOT / "config/psps_files.csv", dtype=str)
+    out_dir = RAW / "pge_psps"
+    info_file = out_dir / "download_info.json"
+    info = json.loads(info_file.read_text()) if info_file.exists() else {}
+    for _, f in files.iterrows():
+        target = out_dir / f.kind / f.url.split("/")[-1]
+        if target.exists():
+            continue
+        info[f.url] = download_file(f.url, target) | {"event_start": f.event_start, "kind": f.kind}
+        print(f"  {f.kind}: {target.name} ({info[f.url]['bytes'] / 1e6:.1f} MB)")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    info_file.write_text(json.dumps(info, indent=2))
+    print(f"PG&E PSPS: {len(files)} files listed, {len(info)} downloaded")
+
+
+def download_hftd() -> None:
+    """CPUC High Fire-Threat District map, Tier 2 and Tier 3.
+
+    Version 4 (dated 2026-12-03) from the CPUC's feature service, and Version 3 (2021-08-19), the
+    map in force during the 2021 to 2026 shutoffs, from the CPUC's file server.
+    """
+    out = RAW / "cpuc_hftd"
+    save_layer("https://services2.arcgis.com/VofPZYDe2pLxSP5G/arcgis/rest/services/"
+               "CPUC_High_Fire_Threat_District/FeatureServer/1", out, "hftd_v4_2026_12_03")
+    v3 = out / "CPUC_FireThreatMap_v3r_08_19_2021(Tier2Tier3).gdb.zip"
+    if not v3.exists():
+        i = download_file("https://files.cpuc.ca.gov/Safety/fire-threat_map/2021/GIS_Files/"
+                          "CPUC_FireThreatMap_v3r_08_19_2021(Tier2Tier3).gdb.zip", v3)
+        (out / "hftd_v3_download_info.json").write_text(json.dumps(i, indent=2))
+        print(f"HFTD version 3: {i['bytes'] / 1e6:.1f} MB")
+
+
 DATASETS = {
     "cec": download_cec_utility_areas,
     "fhsz": download_fhsz,
     "perimeters": download_fire_perimeters,
     "wui": download_wui,
     "usfs": download_usfs_rasters,
+    "psps": download_pge_psps,
+    "hftd": download_hftd,
 }
 
 if __name__ == "__main__":
