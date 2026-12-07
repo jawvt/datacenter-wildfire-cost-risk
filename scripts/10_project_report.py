@@ -24,7 +24,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import inch
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import (CondPageBreak, Image, KeepTogether, ListFlowable, ListItem, PageBreak,
+from reportlab.platypus import (CondPageBreak, HRFlowable, Image, KeepTogether, ListFlowable, ListItem, PageBreak,
                                 Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,6 +40,8 @@ RULE = "#cccccc"
 SHADE = "#f3f3f3"
 CASES = ["low", "mid", "high"]
 REPO = "https://github.com/jawvt/datacenter-wildfire-cost-risk"
+AUTHOR = "Alex Wood"
+DATE = "December 2026"
 
 # Short names for sites the text discusses (facility names in the atlas are long lists).
 SITE_LABELS = {
@@ -68,6 +70,14 @@ S = {
     "title": ParagraphStyle("title", fontName="DV-B", fontSize=21, leading=26, textColor=INK, spaceAfter=8),
     "subtitle": ParagraphStyle("subtitle", fontName="DV", fontSize=10.5, leading=14.5, textColor=MUTED,
                                spaceAfter=14),
+    "cover_title": ParagraphStyle("cover_title", fontName="DV-B", fontSize=27, leading=34, textColor=INK,
+                                  spaceAfter=12),
+    "cover_subtitle": ParagraphStyle("cover_subtitle", fontName="DV", fontSize=14, leading=19, textColor=MUTED,
+                                     spaceAfter=10),
+    "cover_meta": ParagraphStyle("cover_meta", fontName="DV", fontSize=10.5, leading=15, textColor=INK),
+    "cover_label": ParagraphStyle("cover_label", fontName="DV", fontSize=9, leading=12, textColor=MUTED),
+    "cover_name": ParagraphStyle("cover_name", fontName="DV-B", fontSize=15, leading=20, textColor=INK,
+                                 spaceAfter=2),
     "h1": ParagraphStyle("h1", fontName="DV-B", fontSize=13.5, leading=17, textColor=INK, spaceBefore=12,
                          spaceAfter=6),
     "h2": ParagraphStyle("h2", fontName="DV-B", fontSize=10.5, leading=14, textColor=INK, spaceBefore=8,
@@ -297,13 +307,27 @@ def build(n: dict) -> list:
     f, op = n["f"], n["op"]
     st = []
 
-    # ---- Cover and problem
+    # ---- Title page
     st += [
-        P("PORTFOLIO PROJECT  |  DECEMBER 2026", "kicker"),
-        P("Are California's Data Centers at Risk from Wildfire, and What Could It Cost?", "title"),
-        P(f"Exposure to fire and to utility power shutoffs, priced in dollars, for {n['sites']} data centers "
-          f"({n['mw_mid']:,.0f} MW of IT capacity) in PG&E's service area and the Bay Area city utilities.",
-          "subtitle"),
+        Spacer(1, 1.7 * inch),
+        P("PORTFOLIO PROJECT", "kicker"),
+        P("Are California's Data Centers<br/>at Risk from Wildfire,<br/>and What Could It Cost?", "cover_title"),
+        P("Exposure to fire and utility power shutoffs, priced in dollars", "cover_subtitle"),
+        HRFlowable(width="18%", thickness=3, color=colors.HexColor(ACCENT), hAlign="LEFT", spaceBefore=4,
+                   spaceAfter=14),
+        P(f"{n['sites']} data centers  |  {n['mw_mid']:,.0f} MW of IT capacity  |  PG&E's service area and the "
+          f"Bay Area city utilities", "cover_meta"),
+        Spacer(1, 2.6 * inch),
+        P("Prepared by", "cover_label"),
+        P(AUTHOR, "cover_name"),
+        P(DATE, "cover_meta"),
+        Spacer(1, 6),
+        P(f'<a href="{REPO}" color="{ACCENT}">{REPO.replace("https://", "")}</a>', "cover_meta"),
+        PageBreak(),
+    ]
+
+    # ---- Problem
+    st += [
         P("1. The problem", "h1"),
         P("California's fire seasons now reach the edges of its cities, and its largest utility cuts power to "
           "whole regions when fire weather builds. Data centers sit in the path of both. They put a large amount "
@@ -675,9 +699,9 @@ def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     doc = SimpleDocTemplate(str(OUT), pagesize=letter, leftMargin=0.8 * inch, rightMargin=0.8 * inch,
                             topMargin=0.75 * inch, bottomMargin=0.8 * inch,
-                            title="Are California's Data Centers at Risk from Wildfire?",
+                            title="Are California's Data Centers at Risk from Wildfire?", author=AUTHOR,
                             subject="Wildfire exposure and expected annual cost for Northern California data centers")
-    doc.build(build(n), onFirstPage=footer, onLaterPages=footer)
+    doc.build(build(n), onLaterPages=footer)  # no footer on the title page
     print(f"Wrote {OUT.relative_to(ROOT)}")
 
 
