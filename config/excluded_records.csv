@@ -4,3 +4,5 @@ atlas_id,name_in_atlas,reason,evidence
 05146323411,Open Computing Facility,"Not a data center: student-run computer lab at UC Berkeley (OSM description: 'Computer lab providing services to UC Berkeley community')",https://www.openstreetmap.org/node/5146323411
 10880725408,e360,"Not a data center: office suite (Suite 730) of an environmental software company in a Concord office tower",https://www.openstreetmap.org/node/10880725408
 12550746951,"Forescout Technologies, Inc.","Not a data center: corporate headquarters office (Suite 400, Santana Row, San Jose)",https://www.openstreetmap.org/node/12550746951
+00209073659,Prime SANTA CLARA DATA CENTER,"Not operating: Prime 1231 Comstock St (SJC04) is listed as under development or planned",https://datacentermap.com/usa/california/santa-clara/prime-santa-clara-2
+12437277166,Prime Santa Clara,"Not operating: Prime 2215 Martin Ave is listed as under construction or coming soon",https://www.datacenters.com/prime-prime-santa-clara-2215-martin

@@ -1,0 +1,84 @@
+atlas_id,building,class,status,evidence,source_url
+01160688107,CoreSite SV7,new_multistory,confirmed,"Four stories, 246,000 sq ft, 18 MW",https://coresite.com/hubfs/-website-documents/market-brochures/mb-Silicon-Valley-Data-Center-Colocation-Services.pdf
+00054173755,CoreSite SV8,new_multistory,confirmed,"Recent build; 18 MW on 41,610 sq ft footprint (433 W per sq ft) only fits a multistory building",https://coresite.com/hubfs/-website-documents/market-brochures/mb-Silicon-Valley-Data-Center-Colocation-Services.pdf
+00054383197,CoreSite SV9,new_multistory,confirmed,"Opened 2025; 200,000 sq ft on a 60,403 sq ft footprint",https://www.coresite.com/hubfs/-website-documents/market-brochures/mb-Silicon-Valley-Data-Center-Market.pdf
+01314012931,Digital Realty SJC37,new_multistory,confirmed,"Four stories, 430,000 sq ft, built 2023",https://baxtel.com/news/digital-realty-plans-to-build-430-000-sqft-four-story-santa-clara-facility
+01313995085,Vantage CA3 (2590 Walsh Ave),new_multistory,confirmed,"Four stories, about 486,000 sq ft, operating since 2024",https://vantage-dc.com/data-center/santa-clara-iii-california/
+00888253616,NTT Silicon Valley SV1,new_multistory,confirmed,"Four stories, opened April 2021",https://www.nttdata.com/en-us/services/global-data-centers/global-locations/americas/silicon-valley-sv1-data-center
+01314010354,Vantage CA2 (737 Mathew St),new_multistory,confirmed,"Campus of three four-story buildings, operating since 2021",https://vantage-dc.com/data_centers/santa-clara-ii-data-center-campus/
+00209073636,Prime 1111 Comstock St (SJC02),new_multistory,confirmed,"Built 2022, three to four floors",https://baxtel.com/data-center/prime-santa-clara
+01460847458,EdgeCore Silicon Valley SV01,new_multistory,confirmed,"Operating since September 2025; about 540,000 sq ft over two buildings vs 80,444 sq ft footprint",https://www.datacenterfrontier.com/site-selection/article/21546189/edgecore-breaks-ground-on-santa-clara-data-center-project
+01460855151,STACK SVY02 (1200 Memorex Dr),new_multistory,confirmed,"560,440 sq ft building on a 136,084 sq ft footprint (about 4 stories), operating",https://www.cleanview.co/data-centers/california/stack-svy02-472
+01065780801,AWS Mission College Bldg A,new_multistory,likely,"Built 2023; about 278,500 sq ft on a 98,143 sq ft footprint",https://baxtel.com/data-center/amazon-mission-college-bldg-a
+00038305611,Vantage CA1 campus building (Northwestern Pkwy),unclear,unclear,"CA1 campus buildings were built 2011 to 2018; this building is not identified",https://baxtel.com/campus/vantage-santa-clara-ca1-campus
+00460159955,Vantage CA1 campus building (2744 Northwestern Pkwy),unclear,unclear,"CA1 campus buildings were built 2011 to 2018; this building is not identified",https://baxtel.com/campus/vantage-santa-clara-ca1-campus
+00600806974,Equinix SV10,unclear,unclear,"Opened 2017; story count not found",https://investor.equinix.com/news-events/press-releases/detail/259/equinix-opens-newest-state-of-the-art-data-center-in
+00032560292,NTT Sacramento CA1,legacy,confirmed,"Published 12.6 MW on 192,303 sq ft footprint (66 W per sq ft)",https://services.global.ntt/en-us/services-and-products/global-data-centers/global-locations/americas/sacramento-ca-1-data-center
+00032560290,NTT Sacramento CA2,legacy,confirmed,"Built 2012; derived 26.1 MW on 204,702 sq ft footprint",https://services.global.ntt/en-us/services-and-products/global-data-centers/global-locations/americas/sacramento-ca-1-data-center
+00190868312,NTT Sacramento CA3,legacy,confirmed,"Published 14 MW on 151,367 sq ft footprint (93 W per sq ft)",https://www.nttdata.com/en-us/services/global-data-centers/global-locations/americas/sacramento-data-centers/sacramento-ca-3-data-center
+00358455179,Digital Realty SC1,legacy,confirmed,Single story,https://datacenters.com/digital-realty-silicon-valley-sc1
+01075445245,Digital Realty SC1 (second outline),legacy,confirmed,Same single-story site as SC1,https://datacenters.com/digital-realty-silicon-valley-sc1
+00038305568,Csquare SFO1 (2401 Walsh),legacy,confirmed,Older campus; low published density,https://centersquaredc.com/hubfs/CenterSquare/docs/Centersquare-SFO-SpecSheet.pdf
+00460159928,Csquare SFO1 (2403 Walsh),legacy,confirmed,Older campus; low published density,https://centersquaredc.com/hubfs/CenterSquare/docs/Centersquare-SFO-SpecSheet.pdf
+00054119665,Csquare SFO2 (4650 Old Ironsides),legacy,confirmed,Older campus; low published density,https://centersquaredc.com/hubfs/CenterSquare/docs/Centersquare-SFO-SpecSheet.pdf
+00054119667,Csquare SFO2 (4700 Old Ironsides),legacy,confirmed,Older campus; low published density,https://centersquaredc.com/hubfs/CenterSquare/docs/Centersquare-SFO-SpecSheet.pdf
+01227604493,Equinix SV11,legacy,confirmed,"Built 2021 but two stories, so it does not meet the 3+ story test",https://investor.equinix.com/news-events/press-releases/detail/50/equinix-expands-silicon-valley-campus-with-new-142m-highly
+00035491576,Equinix SV1,legacy,confirmed,OSM height 8.4 m (one to two stories),https://www.openstreetmap.org/way/35491576
+00460076753,Equinix SV3,legacy,confirmed,OSM height 9.1 m (one to two stories),https://www.openstreetmap.org/way/460076753
+00553223628,STACK SVY01,legacy,confirmed,OSM height 8.5 m; former Seagate fab converted 2008 to 2009,https://baxtel.com/campus/stack-san-jose-svy01-campus
+00553223629,STACK SVY01,legacy,confirmed,OSM height 5.6 m,https://baxtel.com/campus/stack-san-jose-svy01-campus
+00460159925,NTT (2334 Lundy Pl),legacy,confirmed,OSM height 9.1 m,https://www.openstreetmap.org/way/460159925
+00037877544,Lumen Sunnyvale 1,legacy,confirmed,OSM one level,https://www.openstreetmap.org/way/37877544
+00383728972,Hurricane Electric Fremont 1,legacy,confirmed,OSM two levels; older industrial building,https://www.openstreetmap.org/way/383728972
+00384310269,Hurricane Electric Fremont 2,legacy,confirmed,OSM two levels; former Apple manufacturing building,https://he.net/releases/release125.html
+00192307107,360 Spear Street,legacy,confirmed,Older multistory building converted to data center,https://www.openstreetmap.org/way/192307107
+00460085343,365 Main Street,legacy,confirmed,Older multistory building converted to data center,https://www.openstreetmap.org/way/460085343
+00289620443,Digital Realty SFO10 (200 Paul Ave),legacy,confirmed,Older building converted to data center; OSM height 16 m,https://www.openstreetmap.org/way/289620443
+00224139416,Dell (400 Holger Way),legacy,confirmed,OSM height 10 m,https://www.openstreetmap.org/way/224139416
+00451413811,Rackspace SJC2 (150 S. First St),legacy,confirmed,Former Pavilion shopping mall; two stories,https://www.datacenterdynamics.com/en/news/digital-realty-sell-san-jose-data-center-to-hines-group-for-60m/
+00209073645,Colovore SJC01,legacy,confirmed,"Single story, opened 2014",https://baxtel.com/data-center/colovore-santa-clara-sjc01
+01351049826,DataBank SFO1,legacy,confirmed,Built 1984 as a clean room; converted about 2010,https://www.datacenterhawk.com/colo/databank/5101-lafayette-street/sfo1
+00040608200,Cologix SV1,legacy,confirmed,Built 2009,https://www.datacenterhawk.com/colo/cologix/2050-martin-avenue/sv1
+00054121151,QTS Santa Clara 1,legacy,confirmed,Retrofit listed as built 1999,https://www.datacenterhawk.com/colo/qts/2805-mission-college-boulevard/santa-clara-ii
+00058708529,QTS Santa Clara 2,legacy,confirmed,Retrofit listed as built 1999,https://www.datacenterhawk.com/colo/qts/2805-mission-college-boulevard/santa-clara-ii
+00194049551,QTS Sacramento,legacy,confirmed,Retrofit listed as built 1999,https://www.datacenterhawk.com/colo/qts/1100-n-market-boulevard/1809
+00224998784,Digital Realty 2055 Lafayette (leased to Microsoft),legacy,confirmed,Retrofit listed as built 2005,https://www.datacenterhawk.com/colo/digital-realty/2055-lafayette-street/1760
+00209105766,StratCap (3205 Bassett St),legacy,confirmed,"Two stories, built 2002",https://baxtel.com/data-center/stratcap-3205-bassett
+00054173383,CoreSite SV3,legacy,confirmed,Built 2010,https://www.datacenterdynamics.com/en/opinions/coresite-past-present-and-future/
+00205846843,CoreSite SV4,legacy,confirmed,Built 2011,https://baxtel.com/data-center/coresite-sv4
+00054383196,CoreSite SV5,legacy,confirmed,Built 2013 to 2015,https://baxtel.com/data-center/coresite-sv5
+00054173753,CoreSite SV6,legacy,confirmed,"Built 2016, two stories",https://baxtel.com/data-center/coresite-sv6
+00205823980,Equinix SV14,legacy,confirmed,One story (Equinix spec sheet),https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/silicon-valley-data-centers/sv14
+00205823968,Equinix SV15,legacy,confirmed,Two stories (Equinix spec sheet),https://www.equinix.com/resources/ibx-tech-specs/sv15/
+00037947314,Equinix SV2,legacy,confirmed,Two stories (Equinix spec sheet),https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/silicon-valley-data-centers/sv2
+00132746406,Equinix SV8,legacy,confirmed,Three-story older concrete building in downtown Palo Alto,https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/silicon-valley-data-centers/sv8
+00933393863,EdgeConneX Sacramento SAC01,legacy,confirmed,Retrofit listed as built 1991,https://datacenterhawk.com/marketplace/providers/edgeconnex/10980-gold-center-drive/sac01
+00978632013,Stanford Northwest Data Center,legacy,confirmed,"Single story, 9,200 sq ft, completed 2014",https://devcon-const.com/projects-home/stanford-northwest-data-center
+00038305431,Digital Realty SJC34,legacy,confirmed,"Two stories, built 2000 or 2012",https://baxtel.com/data-center/digital-realty-sjc34
+00209073653,Digital Realty SJC16,legacy,confirmed,Built 2007,https://baxtel.com/data-center/digital-realty-sjc16
+00209073657,Digital Realty SJC29,legacy,confirmed,Built 2010 (ENERGY STAR listing),https://www.energystar.gov/buildings/certified-data-centers
+00209073647,Digital Realty SJC30,legacy,confirmed,Built 2008 (ENERGY STAR listing),https://www.energystar.gov/buildings/certified-data-centers
+00209076412,Digital Realty SJC11,legacy,confirmed,Built 2000 (ENERGY STAR listing),https://www.energystar.gov/buildings/certified-data-centers
+00209073641,Digital Realty SJC10,legacy,confirmed,"Three stories, acquired 2006",https://cleanview.co/data-centers/california/digital-realty-silicon-valley-sjc10-2624
+00209087373,Digital Realty SJC31,legacy,confirmed,Older powered base building next to SJC37,https://baxtel.com/news/digital-realty-plans-to-build-430-000-sqft-four-story-santa-clara-facility
+00037947313,OpenColo,legacy,assumed,Older facility; no sign of a recent multistory build; not individually confirmed,
+00037947315,Evocative SJC3 (3080 Raymond St),legacy,assumed,Older facility; no sign of a recent multistory build; not individually confirmed,
+00209117217,Evocative SJC11,legacy,assumed,Older facility; no sign of a recent multistory build; not individually confirmed,
+00271893323,Csquare SFO3,legacy,assumed,Older facility; no sign of a recent multistory build; not individually confirmed,
+00209073658,Csquare SFO4 (1500 Space Park),legacy,assumed,Older facility; no sign of a recent multistory build; not individually confirmed,
+01344376231,Csquare SFO4 (1550 Space Park),legacy,assumed,Older facility; no sign of a recent multistory build; not individually confirmed,
+00209073635,Lumen Santa Clara,legacy,assumed,Older facility; no sign of a recent multistory build; not individually confirmed,
+00209077298,Lumen (870 Duane Ave),legacy,assumed,Older facility; no sign of a recent multistory build; not individually confirmed,
+00224174031,SV Colo,legacy,assumed,Older facility; no sign of a recent multistory build; not individually confirmed,
+00299388896,CoreSite SV2 (Milpitas),legacy,assumed,Older facility; no sign of a recent multistory build; not individually confirmed,
+00377378595,Digital Realty (229 Castro St Oakland),legacy,assumed,Older facility; no sign of a recent multistory build; not individually confirmed,
+00384310259,XO Fremont,legacy,assumed,Older facility; no sign of a recent multistory build; not individually confirmed,
+00464371693,Kaiser Permanente Napa,legacy,assumed,Older facility; no sign of a recent multistory build; not individually confirmed,
+00780063735,PG&E Datacenter (Fairfield),legacy,assumed,Older facility; no sign of a recent multistory build; not individually confirmed,
+01296163129,Modesto Junior College West Data Center,legacy,assumed,Older facility; no sign of a recent multistory build; not individually confirmed,
+00209073649,Digital Realty SJC15,legacy,assumed,Older facility; no sign of a recent multistory build; not individually confirmed,
+00099813512,Equinix SV4,legacy,assumed,Older facility; no sign of a recent multistory build; not individually confirmed,
+00161126131,Equinix SV5,legacy,assumed,Older facility; no sign of a recent multistory build; not individually confirmed,
+00390287635,Equinix SV6,legacy,assumed,Older facility; no sign of a recent multistory build; not individually confirmed,
+00205823970,Equinix SV16,legacy,assumed,Older facility; no sign of a recent multistory build; not individually confirmed,
+00205823971,Equinix SV17,legacy,assumed,Older facility; no sign of a recent multistory build; not individually confirmed,
