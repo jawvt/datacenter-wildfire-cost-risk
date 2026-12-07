@@ -3,14 +3,23 @@
 Each source gets its own folder. Raw files are never edited after download.
 After a download, add or update its row in data/raw/SOURCES.md.
 
-Run from the project root:
+Run from the project root (all datasets, skipping any already downloaded):
     .venv/bin/python scripts/01_download_data.py
+or name the ones you want:
+    .venv/bin/python scripts/01_download_data.py fhsz perimeters wui usfs
+
+Heavy download: the USFS rasters come as an 11 GB zip. The script keeps only the 4 rasters the
+analysis uses and deletes the zip after recording its SHA-256.
 """
 
 from datetime import datetime, timezone
 from pathlib import Path
+import hashlib
 import json
+import sys
+import zipfile
 
+import geopandas as gpd
 import requests
 
 RAW = Path(__file__).resolve().parents[1] / "data" / "raw"
@@ -23,6 +32,9 @@ def download_cec_utility_areas() -> None:
     We use it to draw the PG&E boundary. Pulled from the CEC's ArcGIS feature service as GeoJSON.
     """
     out_dir = RAW / "cec_utility_service_areas"
+    if (out_dir / "electric_load_serving_entities_iou_pou.geojson").exists():
+        print("CEC utility service areas: already downloaded")
+        return
     out_dir.mkdir(parents=True, exist_ok=True)
     layer = (
         "https://services3.arcgis.com/bWPjFyq029ChCGur/ArcGIS/rest/services/"
@@ -64,5 +76,174 @@ def download_cec_utility_areas() -> None:
     print(f"CEC utility service areas: {count} polygons, layer last edited {info['layer_last_edited_utc']}")
 
 
+CALFIRE = "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services"
+UA = {"User-Agent": "datacenter-wildfire-research/0.1"}
+
+
+def now_utc() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def fetch_feature_layer(layer: str, page: int = 1000) -> tuple[gpd.GeoDataFrame, dict]:
+    """Download every feature of an ArcGIS feature layer, in pages, as WGS84 (EPSG:4326)."""
+    meta = requests.get(layer, params={"f": "json"}, headers=UA, timeout=60).json()
+    count = requests.get(f"{layer}/query", params={"where": "1=1", "returnCountOnly": "true", "f": "json"},
+                         headers=UA, timeout=60).json()["count"]
+    parts = []
+    for offset in range(0, count, page):
+        for attempt in range(3):
+            try:
+                r = requests.get(f"{layer}/query", headers=UA, timeout=600, params={
+                    "where": "1=1", "outFields": "*", "outSR": "4326", "f": "geojson",
+                    "orderByFields": "OBJECTID", "resultOffset": offset, "resultRecordCount": page})
+                r.raise_for_status()
+                parts.append(gpd.GeoDataFrame.from_features(r.json()["features"], crs=4326))
+                break
+            except (requests.RequestException, KeyError, ValueError):
+                if attempt == 2:
+                    raise
+        print(f"  {min(offset + page, count):,} of {count:,}")
+    gdf = gpd.pd.concat(parts, ignore_index=True)
+    if len(gdf) != count or gdf.OBJECTID.duplicated().any():
+        raise RuntimeError(f"{layer}: expected {count} unique features, got {len(gdf)}.")
+    last_edit_ms = meta.get("editingInfo", {}).get("lastEditDate")
+    info = {
+        "source_url": layer,
+        "layer_name": meta.get("name"),
+        "downloaded_utc": now_utc(),
+        "layer_last_edited_utc": (datetime.fromtimestamp(last_edit_ms / 1000, timezone.utc)
+                                  .isoformat(timespec="seconds") if last_edit_ms else None),
+        "feature_count": count,
+        "fields": [f["name"] for f in meta.get("fields", [])],
+    }
+    return gdf, info
+
+
+def save_layer(layer: str, out_dir: Path, name: str, page: int = 1000) -> None:
+    """Save a feature layer unchanged (format only: GeoPackage) with a download_info file."""
+    out_file = out_dir / f"{name}.gpkg"
+    if out_file.exists():
+        print(f"{name}: already downloaded")
+        return
+    out_dir.mkdir(parents=True, exist_ok=True)
+    print(f"{name}: downloading")
+    gdf, info = fetch_feature_layer(layer, page)
+    gdf.to_file(out_file, driver="GPKG")
+    (out_dir / f"{name}_download_info.json").write_text(json.dumps(info, indent=2))
+    print(f"{name}: {len(gdf):,} features, layer last edited {info['layer_last_edited_utc']}")
+
+
+def download_fhsz() -> None:
+    """CAL FIRE / OSFM Fire Hazard Severity Zones: the two layers used by CAL FIRE's official lookup map.
+
+    SRA = State Responsibility Area zones, effective April 1, 2024.
+    LRA = Local Responsibility Area zones, as recommended by the State Fire Marshal, 2025.
+    """
+    out = RAW / "calfire_fhsz"
+    save_layer(f"{CALFIRE}/FHSZSRA_23_3/FeatureServer/0", out, "fhsz_sra_2024")
+    save_layer(f"{CALFIRE}/FHSALRA25_v1_All/FeatureServer/0", out, "fhsz_lra_2025")
+
+
+def download_fire_perimeters() -> None:
+    """CAL FIRE FRAP historical fire perimeters, all years (firep25_1, released May 2026)."""
+    save_layer(f"{CALFIRE}/California_Historic_Fire_Perimeters/FeatureServer/0",
+               RAW / "calfire_fire_perimeters", "fire_perimeters_all", page=500)
+
+
+def download_wui() -> None:
+    """CAL FIRE FRAP Wildland Urban Interface, Intermix and Influence Zones (WUI25_1), GeoParquet.
+
+    CAL FIRE's download page blocks scripts, so this takes the file attached to CAL FIRE's own
+    ArcGIS Online item (d65f0daa414a40f083b0f6e3a69e80fb).
+    """
+    out_dir = RAW / "calfire_wui"
+    out_file = out_dir / "WUI25_1.parquet"
+    if out_file.exists():
+        print("WUI: already downloaded")
+        return
+    out_dir.mkdir(parents=True, exist_ok=True)
+    item = "https://www.arcgis.com/sharing/rest/content/items/d65f0daa414a40f083b0f6e3a69e80fb"
+    res = requests.get(f"{item}/resources", params={"f": "json"}, headers=UA, timeout=60).json()["resources"]
+    files = [r for r in res if r["resource"].endswith(".parquet")]
+    if len(files) != 1:
+        raise RuntimeError(f"Expected one parquet file on the WUI item, found {len(files)}.")
+    url = f"{item}/resources/{files[0]['resource']}"
+    with requests.get(url, headers=UA, stream=True, timeout=600) as r:
+        r.raise_for_status()
+        with open(out_file, "wb") as f:
+            for chunk in r.iter_content(1 << 20):
+                f.write(chunk)
+    meta = requests.get(item, params={"f": "json"}, headers=UA, timeout=60).json()
+    info = {"source_url": url, "item_title": meta.get("title"), "downloaded_utc": now_utc(),
+            "item_modified_utc": datetime.fromtimestamp(meta["modified"] / 1000, timezone.utc)
+            .isoformat(timespec="seconds"),
+            "bytes": out_file.stat().st_size, "sha256": sha256(out_file)}
+    (out_dir / "download_info.json").write_text(json.dumps(info, indent=2))
+    print(f"WUI: {info['bytes'] / 1e6:.0f} MB")
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 24), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+USFS_LAYERS = ["BP", "CFL", "FLEP4", "FLEP8"]
+
+
+def download_usfs_rasters() -> None:
+    """USFS Wildfire Risk to Communities, 2nd edition (RDS-2020-0016-2), California, 30 m rasters.
+
+    Downloads the official California zip (about 11 GB), records its SHA-256, extracts only the
+    4 rasters the analysis uses, then deletes the zip to save disk space.
+    """
+    out_dir = RAW / "usfs_wildfire_risk"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if all((out_dir / f"{k}_CA.tif").exists() for k in USFS_LAYERS):
+        print("USFS rasters: already extracted")
+        return
+    url = "https://usfs-public.box.com/shared/static/et4mghz8sq0kxsk2ag6fpey5uec4f8fn.zip"
+    zpath = out_dir / "RDS-2020-0016-2_California.zip"
+    if not zpath.exists():
+        print("USFS rasters: downloading about 11 GB")
+        with requests.get(url, headers=UA, stream=True, timeout=600) as r:
+            r.raise_for_status()
+            with open(zpath, "wb") as f:
+                for chunk in r.iter_content(1 << 22):
+                    f.write(chunk)
+    digest = sha256(zpath)
+    with zipfile.ZipFile(zpath) as z:
+        members = z.namelist()
+        # Keep the raster, its world file and its metadata. Skip .ovr display pyramids (QGIS can rebuild them).
+        keep = [m for m in members
+                if any(Path(m).name in (f"{k}_CA.tif", f"{k}_CA.tfw", f"{k}_CA.tif.xml") for k in USFS_LAYERS)]
+        if len([m for m in keep if m.endswith(".tif")]) != len(USFS_LAYERS):
+            raise RuntimeError(f"Could not find all 4 rasters in the zip. Members: {members}")
+        for m in keep:
+            with z.open(m) as src, open(out_dir / Path(m).name, "wb") as dst:
+                while chunk := src.read(1 << 24):
+                    dst.write(chunk)
+    info = {"source_url": url, "catalog": "https://www.fs.usda.gov/rds/archive/catalog/RDS-2020-0016-2",
+            "doi": "10.2737/RDS-2020-0016-2", "downloaded_utc": now_utc(),
+            "zip_bytes": zpath.stat().st_size, "zip_sha256": digest, "zip_members": members,
+            "kept": [Path(m).name for m in keep],
+            "note": "Zip, unused layers and .ovr pyramids deleted after extraction to save disk space."}
+    (out_dir / "download_info.json").write_text(json.dumps(info, indent=2))
+    zpath.unlink()
+    print(f"USFS rasters: kept {info['kept']}, deleted the {info['zip_bytes'] / 1e9:.1f} GB zip")
+
+
+DATASETS = {
+    "cec": download_cec_utility_areas,
+    "fhsz": download_fhsz,
+    "perimeters": download_fire_perimeters,
+    "wui": download_wui,
+    "usfs": download_usfs_rasters,
+}
+
 if __name__ == "__main__":
-    download_cec_utility_areas()
+    names = sys.argv[1:] or list(DATASETS)
+    for n in names:
+        DATASETS[n]()

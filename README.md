@@ -54,4 +54,18 @@ One dataset has to be downloaded by hand, because its archive has no direct down
 
 `data/raw/SOURCES.md` lists every dataset with its version, download date and license.
 
-Steps for running each analysis script will be added as the analysis is built.
+### Disk space
+
+The raw data takes about 5.6 GB. Almost all of it is one folder, `data/raw/usfs_wildfire_risk/` (5.2 GB), which holds the four USFS wildfire rasters the analysis uses. The download script fetches the Forest Service's full 11.9 GB California zip, keeps only those four rasters, and deletes the rest. Make sure about 18 GB is free while it runs.
+
+## Running the analysis
+
+Run the scripts in order from the project folder:
+
+```bash
+.venv/bin/python scripts/02_build_facilities.py   # data center sites in the study area
+.venv/bin/python scripts/03_estimate_mw.py        # megawatts per site (low, middle, high)
+.venv/bin/python scripts/04_direct_hazard.py      # fire hazard measures per site
+```
+
+Tables are written to `outputs/tables/`. Every choice behind them is logged in `notes/decisions.md`.

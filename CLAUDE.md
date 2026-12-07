@@ -63,6 +63,7 @@ titles state the finding, not the topic.
 - Analysis runs as Python scripts in `scripts/` using `.venv` (Python 3.14, geopandas, rasterio; see
   requirements.txt). RustGIS or QGIS are only for inspecting layers and building final map layouts.
 - Git repo, branch `main`. Data files stay out of git.
+- Heavy data: `data/raw/usfs_wildfire_risk/` (5.2 GB, 4 USFS rasters). The 11.9 GB source zip and unused layers were deleted to save disk; keep only what the analysis uses.
 - New data sources are allowed, but tell the user before using one.
 
 ## Known limitations (for the method note)
