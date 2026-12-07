@@ -1,0 +1,65 @@
+site_id,operator,names,county,utility,it_mw_mid,facility_mw_mid,mapped_events,mapped_hours,dist_nearest_shutoff_m,nearest_shutoff_event,tract_seasons_with_shutoffs,review_2018_2020,reviewed_events_2018_2020,reviewed_hours_2018_2020,hftd_tier,dist_hftd_m,psps_events_per_year_low,psps_hours_per_event_low,psps_hours_per_year_low,psps_events_per_year_mid,psps_hours_per_event_mid,psps_hours_per_year_mid,psps_events_per_year_high,psps_hours_per_event_high,psps_hours_per_year_high
+S063,PG&E,PG&E Datacenter,Solano County,Pacific Gas & Electric Company,4.367,6.55,0,0,3242,2024-11-05,0,,0,0,,3842,0,0,0,0,0,0,0,0,0
+S048,NTT,,Santa Clara County,Pacific Gas & Electric Company,5.945,8.918,0,0,3315,2024-11-05,0,very unlikely,0,0,,4301,0,0,0,0,0,0,0,0,0
+S055,STACK Infrastructure,STACK Infrastructure; Stack Infrastructure,Santa Clara County,Pacific Gas & Electric Company,14.7,22.05,0,0,3487,2024-11-05,0,very unlikely,0,0,,4549,0,0,0,0,0,0,0,0,0
+S003,Hurricane Electric,Hurricane Electric Fremont 2,Alameda County,Pacific Gas & Electric Company,14.32,21.48,0,0,3564,2024-11-05,0,,0,0,,4394,0,0,0,0,0,0,0,0,0
+S013,Digital West,Digital West Data Center,San Luis Obispo County,Pacific Gas & Electric Company,2.5,3.75,0,0,3729,2026-10-14,0,,0,0,,123.4,0,0,0,0,0,0,0,0,0
+S004,XO (Verizon),XO Fremont,Alameda County,Pacific Gas & Electric Company,5.2,7.8,0,0,3756,2024-11-05,0,,0,0,,4540,0,0,0,0,0,0,0,0,0
+S017,CoreSite,CoreSite SV2,Santa Clara County,Pacific Gas & Electric Company,7.106,10.66,0,0,4194,2024-11-05,0,very unlikely,0,0,,6102,0,0,0,0,0,0,0,0,0
+S036,Equinix,Equinix SV1; Equinix SV10; Equinix SV11; Equinix SV5,Santa Clara County,Pacific Gas & Electric Company,51.12,76.68,0,0,4610,2024-11-05,0,unlikely,1,43,,1970,0,0,0,0,0,0,0.1111,43,4.778
+S002,Hurricane Electric,Hurricane Electric Fremont 1,Alameda County,Pacific Gas & Electric Company,2.658,3.987,0,0,4911,2024-10-17,0,,0,0,,5242,0,0,0,0,0,0,0,0,0
+S040,Equinix,Equinix San Jose SV3,Santa Clara County,Pacific Gas & Electric Company,8.666,13,0,0,5013,2024-11-05,0,very unlikely,0,0,,5427,0,0,0,0,0,0,0,0,0
+S025,Dell,Dell 350 Holger Way,Santa Clara County,Pacific Gas & Electric Company,3.578,5.366,0,0,5487,2024-11-05,0,,0,0,,7649,0,0,0,0,0,0,0,0,0
+S005,Kaiser Permanente,Kaiser Data Center,Napa County,Pacific Gas & Electric Company,12.86,19.29,0,0,5965,2024-11-05,0,possible,2,132.3,,877.1,0,0,0,0,0,0,0.2222,66.15,14.7
+S001,Digital Realty,Digital Realty,Alameda County,Pacific Gas & Electric Company,2.534,3.801,0,0,7045,2026-10-14,0,,0,0,,5543,0,0,0,0,0,0,0,0,0
+S024,DataBank,DataBank Santa Clara SFO1,Santa Clara County,Silicon Valley Power,2.116,3.174,0,0,7819,2024-11-05,0,,0,0,,9982,0,0,0,0,0,0,0,0,0
+S059,StratCap,,Santa Clara County,Silicon Valley Power,1.49,2.236,0,0,8376,2024-11-05,0,,0,0,,1.022e+04,0,0,0,0,0,0,0,0,0
+S042,Evocative,Evocative Santa Clara SJC11,Santa Clara County,Silicon Valley Power,4.062,6.094,0,0,8465,2024-11-05,0,,0,0,,1.053e+04,0,0,0,0,0,0,0,0,0
+S028,Digital Realty,Digital Realty Silicon Valley SJC11,Santa Clara County,Silicon Valley Power,3.478,5.218,0,0,8551,2024-11-05,0,,0,0,,1.031e+04,0,0,0,0,0,0,0,0,0
+S044,Lumen Technologies,Lumen,Santa Clara County,Silicon Valley Power,1.252,1.877,0,0,8595,2024-11-05,0,,0,0,,1.041e+04,0,0,0,0,0,0,0,0,0
+S014,Amazon Web Services,Amazon,Santa Clara County,Silicon Valley Power,40.51,60.77,0,0,8704,2024-11-05,0,,0,0,,1.079e+04,0,0,0,0,0,0,0,0,0
+S045,Lumen Technologies,Lumen Santa Clara,Santa Clara County,Silicon Valley Power,2.009,3.013,0,0,8726,2024-11-05,0,,0,0,,1.054e+04,0,0,0,0,0,0,0,0,0
+S041,Equinix,Equinix Santa Clara SV2,Santa Clara County,Silicon Valley Power,6.408,9.612,0,0,8764,2024-11-05,0,,0,0,,1.064e+04,0,0,0,0,0,0,0,0,0
+S043,Evocative,Santa Clara Data Center (SJC3),Santa Clara County,Silicon Valley Power,1.978,2.966,0,0,8767,2024-11-05,0,,0,0,,1.062e+04,0,0,0,0,0,0,0,0,0
+S050,OpenColo,OpenColo,Santa Clara County,Silicon Valley Power,5.173,7.759,0,0,8805,2024-11-05,0,,0,0,,1.069e+04,0,0,0,0,0,0,0,0,0
+S016,Colovore,Colovore,Santa Clara County,Silicon Valley Power,1.909,2.863,0,0,8808,2024-11-05,0,,0,0,,1.063e+04,0,0,0,0,0,0,0,0,0
+S033,Digital Realty,Digital Realty Silicon Valley SJC37; Silicon Valley SJC31,Santa Clara County,Silicon Valley Power,59.58,89.37,0,0,8842,2024-11-05,0,,0,0,,1.052e+04,0,0,0,0,0,0,0,0,0
+S027,Digital Realty,Digital Realty Silicon Valley SJC10; Digital Realty Silicon Valley SJC15,Santa Clara County,Silicon Valley Power,6.452,9.678,0,0,8874,2024-11-05,0,,0,0,,1.069e+04,0,0,0,0,0,0,0,0,0
+S051,Prime,Prime Santa Clara,Santa Clara County,Silicon Valley Power,12.41,18.62,0,0,8949,2024-11-05,0,,0,0,,1.075e+04,0,0,0,0,0,0,0,0,0
+S031,Digital Realty,Digital Realty Silicon Valley SJC30,Santa Clara County,Silicon Valley Power,3.835,5.752,0,0,8985,2024-11-05,0,,0,0,,1.088e+04,0,0,0,0,0,0,0,0,0
+S023,Csquare,Csquare SFO4,Santa Clara County,Silicon Valley Power,4.704,7.056,0,0,9010,2024-11-05,0,,0,0,,1.084e+04,0,0,0,0,0,0,0,0,0
+S034,EdgeCore,EdgeCore Silicon Valley,Santa Clara County,Silicon Valley Power,33.21,49.81,0,0,9063,2024-11-05,0,,0,0,,1.108e+04,0,0,0,0,0,0,0,0,0
+S029,Digital Realty,Digital Realty Silicon Valley SJC16,Santa Clara County,Silicon Valley Power,3.358,5.037,0,0,9113,2024-11-05,0,,0,0,,1.094e+04,0,0,0,0,0,0,0,0,0
+S030,Digital Realty,Digital Realty Silicon Valley SJC29,Santa Clara County,Silicon Valley Power,3.129,4.694,0,0,9242,2024-11-05,0,,0,0,,1.109e+04,0,0,0,0,0,0,0,0,0
+S021,Csquare,Csquare SFO2,Santa Clara County,Silicon Valley Power,6,9,0,0,9383,2024-11-05,0,,0,0,,1.154e+04,0,0,0,0,0,0,0,0,0
+S052,QTS,QTS Santa Clara 1,Santa Clara County,Silicon Valley Power,2.507,3.761,0,0,9450,2024-11-05,0,,0,0,,1.158e+04,0,0,0,0,0,0,0,0,0
+S062,Vantage Data Centers,Vantage Santa Clara CA2,Santa Clara County,Silicon Valley Power,54.5,81.75,0,0,9490,2024-11-05,0,,0,0,,1.101e+04,0,0,0,0,0,0,0,0,0
+S053,QTS,QTS Santa Clara 2,Santa Clara County,Silicon Valley Power,2.908,4.362,0,0,9509,2024-11-05,0,,0,0,,1.164e+04,0,0,0,0,0,0,0,0,0
+S049,NTT,NTT Silicon Valley SV1 Data Center; NTT Silicon Valley data center campus,Santa Clara County,Silicon Valley Power,16,24,0,0,9518,2024-11-05,0,,0,0,,1.124e+04,0,0,0,0,0,0,0,0,0
+S026,Digital Realty,Digital Realty Silicon Valley SC1,Santa Clara County,Silicon Valley Power,32.1,48.15,0,0,9520,2024-11-05,0,,0,0,,1.092e+04,0,0,0,0,0,0,0,0,0
+S047,Microsoft,Microsoft,Santa Clara County,Silicon Valley Power,13.17,19.75,0,0,9627,2024-11-05,0,,0,0,,1.111e+04,0,0,0,0,0,0,0,0,0
+S018,CoreSite,CoreSite SV3; CoreSite SV4; CoreSite SV5; CoreSite SV6; CoreSite SV7; CoreSite SV8; CoreSite SV9,Santa Clara County,Silicon Valley Power,87.51,131.3,0,0,9941,2024-11-05,0,,0,0,,1.093e+04,0,0,0,0,0,0,0,0,0
+S056,STACK Infrastructure,STACK SVY02,Santa Clara County,Silicon Valley Power,48,72,0,0,1.005e+04,2024-11-05,0,,0,0,,1.1e+04,0,0,0,0,0,0,0,0,0
+S057,SV Colo,SV Colo,Santa Clara County,Silicon Valley Power,4.559,6.839,0,0,1.015e+04,2024-11-05,0,,0,0,,1.086e+04,0,0,0,0,0,0,0,0,0
+S015,Cologix,Cologix Santa Clara SV1 Data Center,Santa Clara County,Silicon Valley Power,6.375,9.562,0,0,1.019e+04,2024-11-05,0,,0,0,,1.073e+04,0,0,0,0,0,0,0,0,0
+S020,Csquare,Csquare SFO1,Santa Clara County,Silicon Valley Power,13.91,20.87,0,0,1.023e+04,2024-11-05,0,,0,0,,1.064e+04,0,0,0,0,0,0,0,0,0
+S060,Vantage Data Centers,,Santa Clara County,Silicon Valley Power,40.57,60.85,0,0,1.03e+04,2024-11-05,0,,0,0,,1.058e+04,0,0,0,0,0,0,0,0,0
+S032,Digital Realty,Digital Realty Silicon Valley SJC34,Santa Clara County,Silicon Valley Power,10.21,15.32,0,0,1.041e+04,2024-11-05,0,,0,0,,1.057e+04,0,0,0,0,0,0,0,0,0
+S061,Vantage Data Centers,,Santa Clara County,Silicon Valley Power,64,96,0,0,1.061e+04,2024-11-05,0,,0,0,,1.038e+04,0,0,0,0,0,0,0,0,0
+S054,Rackspace,,Santa Clara County,Pacific Gas & Electric Company,8.059,12.09,0,0,1.108e+04,2024-11-05,0,,0,0,,8698,0,0,0,0,0,0,0,0,0
+S019,CoreSite,San Jose Colocation Center,Santa Clara County,Pacific Gas & Electric Company,28,42,0,0,1.111e+04,2024-11-05,0,,0,0,,8924,0,0,0,0,0,0,0,0,0
+S035,Equinix,Equinix SV14; Equinix SV15; Equinix SV16; Equinix SV17,Santa Clara County,Silicon Valley Power,10.04,15.07,0,0,1.121e+04,2024-11-05,0,,0,0,,1.006e+04,0,0,0,0,0,0,0,0,0
+S022,Csquare,Csquare SFO3,Santa Clara County,Pacific Gas & Electric Company,5.626,8.439,0,0,1.132e+04,2024-11-05,0,,0,0,,9899,0,0,0,0,0,0,0,0,0
+S046,Lumen Technologies,Lumen Sunnyvale 1,Santa Clara County,Pacific Gas & Electric Company,6.094,9.141,0,0,1.134e+04,2024-11-05,0,,0,0,,9924,0,0,0,0,0,0,0,0,0
+S037,Equinix,Equinix SV4,Santa Clara County,Pacific Gas & Electric Company,9.668,14.5,0,0,1.169e+04,2024-11-05,0,,0,0,,1.229e+04,0,0,0,0,0,0,0,0,0
+S038,Equinix,Equinix SV6,Santa Clara County,Pacific Gas & Electric Company,1.713,2.569,0,0,1.216e+04,2024-11-05,0,,0,0,,1.132e+04,0,0,0,0,0,0,0,0,0
+S011,Digital Realty,360 Spear Street Data Center; 365 Main Street Data Center,San Francisco County,Pacific Gas & Electric Company,5.84,8.76,0,0,1.401e+04,2026-10-14,0,,0,0,,8846,0,0,0,0,0,0,0,0,0
+S010,Data Canopy,,San Francisco County,Pacific Gas & Electric Company,4.3,6.45,0,0,1.496e+04,2026-10-14,0,,0,0,,9133,0,0,0,0,0,0,0,0,0
+S064,Yosemite Community College District,Modesto Junior College West Data Center,Stanislaus County,Modesto Irrigation District,0.4754,0.7132,0,0,1.651e+04,2021-10-11,0,,0,0,,2.45e+04,0,0,0,0,0,0,0,0,0
+S012,Digital Realty,Digital Realty San Francisco SFO10,San Francisco County,Pacific Gas & Electric Company,8.285,12.43,0,0,1.975e+04,2026-10-14,0,,0,0,,1.075e+04,0,0,0,0,0,0,0,0,0
+S058,Stanford University,Northwest Data Center and Communications Hub,Santa Clara County,Pacific Gas & Electric Company,0.8016,1.202,0,0,2.099e+04,2024-11-05,0,,0,0,,4701,0,0,0,0,0,0,0,0,0
+S039,Equinix,Equinix SV8,Santa Clara County,City of Palo Alto,0.9508,1.426,0,0,2.193e+04,2024-11-05,0,,0,0,,6022,0,0,0,0,0,0,0,0,0
+S008,NTT,RagingWire CA3,Sacramento County,Sacramento Municipal Utility District,14,21,0,0,4.262e+04,2021-08-17,0,,0,0,,2.987e+04,0,0,0,0,0,0,0,0,0
+S007,NTT,RagingWire CA1; RagingWire CA2,Sacramento County,Sacramento Municipal Utility District,38.7,58.05,0,0,4.318e+04,2021-08-17,0,,0,0,,2.877e+04,0,0,0,0,0,0,0,0,0
+S009,QTS,QTS Sacramento,Sacramento County,Sacramento Municipal Utility District,7.126,10.69,0,0,4.369e+04,2021-08-17,0,,0,0,,2.89e+04,0,0,0,0,0,0,0,0,0
+S006,EdgeConneX,Edgeconnex Data Center,Sacramento County,Sacramento Municipal Utility District,2.316,3.475,0,0,4.716e+04,2026-10-14,0,,0,0,,1.977e+04,0,0,0,0,0,0,0,0,0

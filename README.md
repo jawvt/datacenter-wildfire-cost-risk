@@ -66,6 +66,7 @@ Run the scripts in order from the project folder:
 .venv/bin/python scripts/02_build_facilities.py   # data center sites in the study area
 .venv/bin/python scripts/03_estimate_mw.py        # megawatts per site (low, middle, high)
 .venv/bin/python scripts/04_direct_hazard.py      # fire hazard measures per site
+.venv/bin/python scripts/05_psps_exposure.py      # power shutoff record per site
 ```
 
-Tables are written to `outputs/tables/`. Every choice behind them is logged in `notes/decisions.md`.
+Tables are written to `outputs/tables/`. The 2019 and 2020 shutoffs exist only as PDF reports, so they were read by hand; the result is in `config/psps_2018_2020_review.csv`. Every choice behind them is logged in `notes/decisions.md`.
