@@ -75,7 +75,6 @@ S = {
     "cover_subtitle": ParagraphStyle("cover_subtitle", fontName="DV", fontSize=14, leading=19, textColor=MUTED,
                                      spaceAfter=10),
     "cover_meta": ParagraphStyle("cover_meta", fontName="DV", fontSize=10.5, leading=15, textColor=INK),
-    "cover_label": ParagraphStyle("cover_label", fontName="DV", fontSize=9, leading=12, textColor=MUTED),
     "cover_name": ParagraphStyle("cover_name", fontName="DV-B", fontSize=15, leading=20, textColor=INK,
                                  spaceAfter=2),
     "h1": ParagraphStyle("h1", fontName="DV-B", fontSize=13.5, leading=17, textColor=INK, spaceBefore=12,
@@ -318,7 +317,6 @@ def build(n: dict) -> list:
         P(f"{n['sites']} data centers  |  {n['mw_mid']:,.0f} MW of IT capacity  |  PG&E's service area and the "
           f"Bay Area city utilities", "cover_meta"),
         Spacer(1, 2.6 * inch),
-        P("Prepared by", "cover_label"),
         P(AUTHOR, "cover_name"),
         P(DATE, "cover_meta"),
         Spacer(1, 6),
