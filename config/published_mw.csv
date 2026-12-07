@@ -1,0 +1,15 @@
+site_id,facility,it_mw,scope,source_type,confidence,source_url,note
+S008,NTT Sacramento CA3,14.0,building,operator,high,https://www.nttdata.com/en-us/services/global-data-centers/global-locations/americas/sacramento-data-centers/sacramento-ca-3-data-center,Critical IT load
+S007,NTT Sacramento CA1,12.6,building,operator,high,https://services.global.ntt/en-us/services-and-products/global-data-centers/global-locations/americas/sacramento-ca-1-data-center,Critical IT load
+S007,NTT Sacramento CA2,26.1,building,operator (derived),medium,https://services.global.ntt/en-us/services-and-products/global-data-centers/global-locations/americas/sacramento-ca-1-data-center,Campus total 52.7 MW minus CA1 and CA3; Baxtel lists 24.3 MW
+S063,Vantage CA3 (2590 Walsh Ave),64.0,building,operator,high,https://vantage-dc.com/data-center/santa-clara-iii-california/,Critical IT load; four stories
+S018,CoreSite SV7,18.0,building,operator,high,https://coresite.com/hubfs/-website-documents/market-brochures/mb-Silicon-Valley-Data-Center-Colocation-Services.pdf,Critical IT load; four stories
+S018,CoreSite SV8,18.0,building,operator,medium,https://coresite.com/hubfs/-website-documents/market-brochures/mb-Silicon-Valley-Data-Center-Colocation-Services.pdf,Full build-out figure; first phase 6 MW
+S018,CoreSite SV9,34.0,building,operator,medium,https://www.coresite.com/hubfs/-website-documents/market-brochures/mb-Silicon-Valley-Data-Center-Market.pdf,Planned figure from 2023 presale brochure
+S033,Digital Realty SJC37 (641 Walsh Ave),48.0,building,operator (reported),medium,https://baxtel.com/news/digital-realty-plans-to-build-430-000-sqft-four-story-santa-clara-facility,Planned figure from 2021 announcement; four stories
+S026,Digital Realty SC1 (2220 De La Cruz Blvd),36.4,building,directory,low,https://datacenterhawk.com/marketplace/providers/digital-realty/2220-de-la-cruz-boulevard/sc1,Directories give 36.4 to 60 MW; single story
+S021,Csquare SFO2 campus (4650 and 4700 Old Ironsides),6.0,campus,operator,medium,https://centersquaredc.com/hubfs/CenterSquare/docs/Centersquare-SFO-SpecSheet.pdf,UPS capacity; directories give up to 43.2 MW
+S020,Csquare SFO1 campus (2401 and 2403 Walsh),7.6,campus,directory,low,https://www.datacenters.com/centersquare-sfo1-santa-clara-campus,UPS capacity; operator sheet lists 16 MW utility power
+S010,Data Canopy San Francisco (630 3rd St),4.3,building,directory,low,https://datacenters.com/location_brochures/san-francisco-advanced-data-center-in-san-francisco-california,No footprint in atlas (point record)
+S019,CoreSite SV1 (55 S Market St),28.0,building,directory,low,https://platform.inflect.com/building/55-south-market-street-san-jose/coresite/datacenter/sv1,No footprint in atlas (point record)
+S052,Prime Santa Clara (2215 Martin Ave),9.0,building,directory,low,https://www.datacenters.com/prime-prime-santa-clara-2215-martin,No footprint in atlas; may still be under construction
