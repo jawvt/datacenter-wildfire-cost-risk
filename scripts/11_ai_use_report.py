@@ -72,10 +72,6 @@ def build() -> list:
              "Every result comes from scripts/01 to 11, not from AI answers in chat. The AI wrote the code; the "
              "code produced the numbers, and anyone can rerun it."],
         ], [2.3, 4.4]),
-        Spacer(1, 4),
-        P("<b>Timeline.</b> The brief planned 8 phases over 8 to 10 weeks. With Claude doing the execution, all "
-          "eight ran over two days, December 6 and 7, 2026. That speed is the main benefit of AI here, and also "
-          "the main risk: it puts the weight on review, which the Discernment section covers."),
 
         CondPageBreak(3.2 * inch),
         P("The 4D framework", "h1"),
@@ -130,20 +126,13 @@ def build() -> list:
             ["Review of every output; final judgment on what ships",
              "Drafted the README, method note, summaries and this statement; made the maps"],
         ], [3.35, 3.35]),
-        Spacer(1, 4),
-        P("Mechanical steps (making folders, installing libraries, formatting tables) went ahead with a short "
-          "note. Anything that could move a number came back to me as a choice. My replies were often just the "
-          "option letters (\"A, A, Add it\"; \"all, net\"; \"Use option b\"), because the options were laid out "
-          "in full first."),
     ]
 
     # ---- Description
     st += [
         CondPageBreak(3 * inch),
         P("2. Description: how I directed the AI", "h1"),
-        P("I gave Claude three kinds of instructions: what to build, how to work, and how to behave with me. "
-          "The durable ones live in the repository (CLAUDE.md and the brief) so they apply in every session.",
-          "lead"),
+        P("I gave Claude two kinds of instructions: what to build and how to work.", "lead"),
         P("<b>Product description (what to build).</b> The brief fixed the formulas (expected loss = burn "
           "probability x value x loss ratio; shutoff cost = hours x MW x cost per MWh), low, middle and high "
           "values for every unobservable input, the per-site metrics, and the deliverables. It also set the map "
@@ -161,11 +150,6 @@ def build() -> list:
             "Delete unused data to save disk space, and note where the heavy data lives.",
             "Commit in steps and push to GitHub after every commit.",
         ]),
-        P("<b>Performance description (how to behave).</b> \"You build, I review, but I want to know every single "
-          "detail of each part and make the decisions. You just execute.\" In practice: present options with a "
-          "recommendation, wait for my call, explain each step in plain terms, and write in plain American "
-          "English. I also set a style rule against em dashes, which often mark AI-written text, and asked for "
-          "\"meters\" rather than \"metre\" on the maps."),
     ]
 
     # ---- Discernment
@@ -186,14 +170,6 @@ def build() -> list:
              "wildland within 5 km",
              "I chose a rule: burn probability rings count only near wildland (decision 42). Middle total fell "
              "from $100,600 to $65,600; rank agreement rose to 0.65"],
-            ["My question: why drop UC Berkeley's record but keep Stanford's?",
-             "The Berkeley record was a student computer lab, not a data center; Stanford's is a purpose-built "
-             "data center",
-             "No change; the exclusion evidence is in config/excluded_records.csv"],
-            ["My observation: Digital West is a location outlier",
-             "243 km from any other site, and its directory addresses disagreed",
-             "Verified the building outline and kept the site (decision 33). It became the most exposed site per "
-             "dollar"],
             ["Capacity estimates against published figures",
              "Estimated MW matched NTT's published figures for CA1 and CA2",
              "Kept the method; published figures replace estimates where they exist"],
@@ -236,8 +212,6 @@ def build() -> list:
           "rather than presented as facts."),
         P("<b>Transparency diligence.</b> This statement is the disclosure. In addition:"),
         bullets([
-            "CLAUDE.md, the instructions file the AI read in every session, stays in the repository, so anyone "
-            "can see how it was directed.",
             f"The decision log ({n_dec} entries) shows which choices were mine and what the alternatives were.",
             "Commits are made under my name, without AI co-author lines; the AI's role is disclosed here and in "
             "the README instead.",
@@ -260,9 +234,7 @@ def build() -> list:
         bullets([
             "<b>Options before action.</b> Asking for options with a recommendation, then choosing, kept me in "
             "charge of the method without writing the code. It also produced the decision log as a side effect.",
-            "<b>Rules in files.</b> Instructions kept in CLAUDE.md and the brief applied in every session "
-            "without being repeated, and they double as a record of how the AI was directed.",
-            "<b>Speed shifts the work to review.</b> Two days of execution meant a lot to check. The outside "
+            "<b>Speed shifts the work to review.</b> Fast execution meant a lot to check. The outside "
             "benchmark and the hand spot-checks earned their time: they led to the largest correction in "
             "the analysis.",
             "<b>Trust the table, not the sentence.</b> The AI's most misleading error was a sentence, not a "
@@ -275,7 +247,7 @@ def build() -> list:
               f'including the lessons "The 4D Framework" and "A closer look at" Delegation, Description, '
               f'Discernment and Diligence. Accessed December 7, 2026.', "caption"),
             P(f'Project repository: <a href="{REPO}" color="{ACCENT}">{REPO.replace("https://", "")}</a>. See '
-              f'notes/decisions.md, notes/spot_checks.md, data/raw/SOURCES.md and CLAUDE.md.', "caption"),
+              f'notes/decisions.md, notes/spot_checks.md and data/raw/SOURCES.md.', "caption"),
         ]),
     ]
     return st
