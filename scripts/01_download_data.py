@@ -289,6 +289,21 @@ def download_hftd() -> None:
         print(f"HFTD version 3: {i['bytes'] / 1e6:.1f} MB")
 
 
+def download_pge_tariff() -> None:
+    """PG&E electric rate schedule B-20 (customers with demand of 1,000 kW or more).
+
+    Gives the grid energy price a site avoids while it runs on backup power during a shutoff.
+    PG&E replaces this file whenever rates change; the copy used is the one effective 2026-03-01
+    (Advice 7846-E). Its SHA-256 is in the download info file.
+    """
+    out = RAW / "pge_tariffs"
+    target = out / "ELEC_SCHEDS_B-20.pdf"
+    if not target.exists():
+        i = download_file("https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_B-20.pdf", target)
+        (out / "b20_download_info.json").write_text(json.dumps(i, indent=2))
+        print(f"PG&E B-20 tariff: {i['bytes'] / 1e6:.1f} MB")
+
+
 DATASETS = {
     "cec": download_cec_utility_areas,
     "fhsz": download_fhsz,
@@ -297,6 +312,7 @@ DATASETS = {
     "usfs": download_usfs_rasters,
     "psps": download_pge_psps,
     "hftd": download_hftd,
+    "tariff": download_pge_tariff,
 }
 
 if __name__ == "__main__":

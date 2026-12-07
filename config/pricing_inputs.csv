@@ -1,0 +1,19 @@
+input,case,value,unit,source,url,accessed,note
+value_per_it_mw,low,11700000,USD per IT MW,"Cushman & Wakefield, Data Center Development Cost Guide 2025 (average of 19 U.S. markets)",https://cushwake.cld.bz/Data-Center-Development-Cost-Guide-2025/8-9/,2026-12-06,"Replacement cost of shell, power and cooling. Excludes servers (tenant owned, insured separately)."
+value_per_it_mw,mid,13300000,USD per IT MW,"Turner & Townsend, Data Centre Construction Cost Index 2025-2026, Silicon Valley",https://www.turnerandtownsend.com/en-us/insights/data-center-construction-cost-index-2025-2026/,2026-12-06,US$13.3 per watt. Construction only (no land).
+value_per_it_mw,high,17600000,USD per IT MW,"Cushman & Wakefield, Data Center Development Cost Guide 2026 (U.S. average, all-in greenfield, excluding GPUs), as reported by gr1d",https://gr1d.us/insights/data-center-cost-per-mw,2026-12-06,Secondary report of the 2026 guide; confirm against the guide in Phase 7.
+loss_ratio,low,0.1,share of value,FEMA National Risk Index (December 2025): the lower of the two building loss ratios it uses for wildfire,https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/National_Risk_Index_Counties/FeatureServer,2026-12-06,"Fits concrete buildings with cleared ground around them."
+loss_ratio,mid,0.3,share of value,"FEMA National Risk Index (December 2025): building loss ratio for wildfire in all 8 study counties (field WFIR_HLRB)",https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/National_Risk_Index_Counties/FeatureServer,2026-12-06,
+loss_ratio,high,1.0,share of value,Assumption: total loss,,2026-12-06,Upper bound.
+diesel_gal_per_mwh,low,70,gallons per MWh,Generator fuel use chart at full load (71 gal per hour for a 1 MW set),https://www.bigrentz.com/blog/diesel-generator-fuel-consumption-chart,2026-12-06,
+diesel_gal_per_mwh,mid,75,gallons per MWh,"Same chart, between full and three-quarter load",https://www.bigrentz.com/blog/diesel-generator-fuel-consumption-chart,2026-12-06,Data centers run generators below full load.
+diesel_gal_per_mwh,high,95,gallons per MWh,"Same chart at quarter to half load; Caterpillar reports 34% more fuel per kWh at 25% load",https://www.cat.com/en_ZA/by-industry/electric-power/Articles/White-papers/comparing-volumetric-fuel-consumptions.html,2026-12-06,
+diesel_usd_per_gal,low,5.50,USD per gallon,"California diesel retail price, low end of 2026 (EIA weekly series)",https://ycharts.com/indicators/california_no_2_diesel_retail_prices,2026-12-06,
+diesel_usd_per_gal,mid,7.73,USD per gallon,"California No. 2 diesel retail price, EIA, week of 2026-11-16",https://ycharts.com/indicators/california_no_2_diesel_retail_prices,2026-12-06,Latest weekly figure.
+diesel_usd_per_gal,high,8.40,USD per gallon,"California average diesel price, AAA, September 2026 (2026 high)",https://usafacts.org/articles/diesel-prices-rose-89-from-january-low-to-september-record-high,2026-12-06,
+generator_om_usd_per_mwh,low,20,USD per MWh,"Assumption: maintenance, wear and extra testing per MWh generated",,2026-12-06,No single public source; small next to fuel.
+generator_om_usd_per_mwh,mid,35,USD per MWh,Assumption (see low),,2026-12-06,
+generator_om_usd_per_mwh,high,50,USD per MWh,Assumption (see low),,2026-12-06,
+avoided_grid_usd_per_mwh,low,120,USD per MWh,"PG&E rate schedule B-20, primary voltage, effective 2026-03-01: 24-hour average of time-of-use energy rates (summer $127, winter $118)",https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_B-20.pdf,2026-12-06,Energy not bought from the grid during a shutoff. Same value in all cases.
+avoided_grid_usd_per_mwh,mid,120,USD per MWh,See low,https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_B-20.pdf,2026-12-06,
+avoided_grid_usd_per_mwh,high,120,USD per MWh,See low,https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_B-20.pdf,2026-12-06,
