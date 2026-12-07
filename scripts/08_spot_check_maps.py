@@ -119,6 +119,9 @@ def draw(ax, img: Path, bbox, site, layers, rings):
     ax.set_ylim(bbox[1], bbox[3])
     ax.set_xticks([])
     ax.set_yticks([])
+    # Geopandas labels axes with the CRS unit name ("metre"); use American spelling.
+    ax.set_xlabel("Easting (meters)")
+    ax.set_ylabel("Northing (meters)")
 
 
 def summary_text(r) -> str:

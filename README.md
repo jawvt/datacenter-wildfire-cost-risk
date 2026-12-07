@@ -7,9 +7,19 @@ Wildfire can hurt a data center in two ways:
 1. **Direct:** fire, embers or smoke reach the site.
 2. **Indirect:** the utility cuts power during fire weather to keep its lines from starting a fire. This is called a Public Safety Power Shutoff (PSPS). The site then runs on backup generators.
 
-Our working idea is that few data centers face flames, but more face power shutoffs. This project tests that idea and puts a dollar figure on each risk, for every facility and every operator.
+Our working idea was that few data centers face flames, but more face power shutoffs. This project tests that idea and puts a dollar figure on each risk, for every facility and every operator.
 
-**Status:** in progress. The first pass covers PG&E's service area in Northern and Central California.
+**Status:** complete for PG&E's service area and the Bay Area city utilities in Northern and Central California (64 sites, 887 MW of IT capacity). Southern California is not covered.
+
+## Findings
+
+Almost none of the data center capacity in the study area sits in a fire hazard zone or lost power in a mapped shutoff. Expected wildfire cost is about $66,000 a year across $11.8 billion of facilities (middle case), and five sites at the wildland edge carry 92% of it. The first half of the working idea holds (few face flames); the second does not (no site lost power in the 21 mapped shutoffs from 2021 to 2026).
+
+* [One-page summary](outputs/summary.md)
+* [Method note](outputs/method_note.md): data, steps, assumptions and limitations
+* Maps: [statewide hazard](maps/1_statewide_hazard.png), [Bay Area shutoffs](maps/2_bay_area_shutoffs.png), [expected annual cost](maps/3_expected_cost.png)
+* Exposure tables: [by facility](outputs/tables/exposure_by_facility.csv), [by operator](outputs/tables/exposure_by_operator.csv)
+* Checks: [spot-checks](notes/spot_checks.md), [FEMA comparison](outputs/tables/validation_fema_nri.csv)
 
 ## How the costs are measured
 
@@ -25,7 +35,7 @@ Some of these inputs can't be observed directly. For those, the project uses a l
 * `scripts/` holds the analysis as numbered Python scripts.
 * `data/raw/` holds the downloaded data, which is never edited. It isn't stored in git. `data/raw/SOURCES.md` lists where each file comes from.
 * `data/clean/` holds the cleaned layers the scripts produce. It isn't stored in git either.
-* `outputs/` holds tables and charts.
+* `outputs/` holds the summary, the method note and the tables.
 * `maps/` holds the final maps.
 * `notes/` holds the decision log and working notes.
 
@@ -70,6 +80,7 @@ Run the scripts in order from the project folder:
 .venv/bin/python scripts/06_price_exposure.py      # expected annual cost per site, operator and owner
 .venv/bin/python scripts/07_validate.py            # check direct loss against FEMA's National Risk Index
 .venv/bin/python scripts/08_spot_check_maps.py     # review maps on aerial photos for the 5 spot-check sites
+.venv/bin/python scripts/09_deliverables.py        # final maps and exposure tables
 ```
 
 Tables are written to `outputs/tables/`. The 2019 and 2020 shutoffs exist only as PDF reports, so they were read by hand; the result is in `config/psps_2018_2020_review.csv`. Every dollar input, with its source, is in `config/pricing_inputs.csv`. Every choice behind them is logged in `notes/decisions.md`.
