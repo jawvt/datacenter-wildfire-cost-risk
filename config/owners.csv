@@ -1,0 +1,4 @@
+atlas_id,building,operator,owner,source_url,note
+00224998784,2055 Lafayette St,Microsoft,Digital Realty,https://baxtel.com/data-center/2045-2055-lafayette-digital-realty,Digital Realty owns the building; Microsoft is the sole tenant
+00451413811,150 S. First St,Rackspace,Hines,https://www.datacenterdynamics.com/en/news/digital-realty-sell-san-jose-data-center-to-hines-group-for-60m/,Hines bought the building from Digital Realty in 2021; Rackspace runs SJC2 there
+00209105766,3205 Bassett St,StratCap,StratCap,https://baxtel.com/data-center/stratcap-3205-bassett,StratCap owns it; leased to an unnamed wireless carrier

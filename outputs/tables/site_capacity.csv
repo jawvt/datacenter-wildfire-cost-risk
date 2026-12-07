@@ -1,0 +1,65 @@
+site_id,operator,owner,facility_type,names,county,utility,building_classes,mw_methods,published_mw_comparison,it_mw_low,it_mw_mid,it_mw_high,facility_mw_low,facility_mw_mid,facility_mw_high
+S018,CoreSite,CoreSite,colocation,CoreSite SV3; CoreSite SV4; CoreSite SV5; CoreSite SV6; CoreSite SV7; CoreSite SV8; CoreSite SV9,Santa Clara County,Silicon Valley Power,"legacy, new_multistory",estimate; published (high); published (medium),,75.08,87.51,98.26,97.6,131.27,167.05
+S061,Vantage Data Centers,Vantage Data Centers,colocation,,Santa Clara County,Silicon Valley Power,new_multistory,published (high),,64.0,64.0,64.0,83.2,96.0,108.8
+S033,Digital Realty,Digital Realty,colocation,Digital Realty Silicon Valley SJC37; Silicon Valley SJC31,Santa Clara County,Silicon Valley Power,"legacy, new_multistory",estimate; published (medium),,51.36,59.58,66.69,66.77,89.37,113.38
+S062,Vantage Data Centers,Vantage Data Centers,colocation,Vantage Santa Clara CA2,Santa Clara County,Silicon Valley Power,new_multistory,estimate,,38.97,54.5,74.32,50.66,81.75,126.34
+S036,Equinix,Equinix,colocation,Equinix SV1; Equinix SV10; Equinix SV11; Equinix SV5,Santa Clara County,Pacific Gas & Electric Company,"legacy, unclear",estimate,,10.65,51.12,96.84,13.84,76.68,164.62
+S056,STACK Infrastructure,STACK Infrastructure,colocation,STACK SVY02,Santa Clara County,Silicon Valley Power,new_multistory,published (medium),,48.0,48.0,48.0,62.4,72.0,81.6
+S060,Vantage Data Centers,Vantage Data Centers,colocation,,Santa Clara County,Silicon Valley Power,unclear,estimate,,3.78,40.57,92.86,4.92,60.85,157.87
+S014,Amazon Web Services,Amazon Web Services,cloud,Amazon,Santa Clara County,Silicon Valley Power,new_multistory,estimate,39.0,28.97,40.51,55.24,37.65,60.77,93.91
+S007,NTT,NTT,colocation,RagingWire CA1; RagingWire CA2,Sacramento County,Sacramento Municipal Utility District,legacy,published (high); published (medium),,38.7,38.7,38.7,50.31,58.05,65.79
+S034,EdgeCore,EdgeCore,colocation,EdgeCore Silicon Valley,Santa Clara County,Silicon Valley Power,new_multistory,estimate,,23.74,33.21,45.28,30.86,49.81,76.98
+S026,Digital Realty,Digital Realty,colocation,Digital Realty Silicon Valley SC1,Santa Clara County,Silicon Valley Power,legacy,estimate,72.8,9.31,32.1,51.8,12.11,48.15,88.07
+S019,CoreSite,CoreSite,colocation,San Jose Colocation Center,Santa Clara County,Pacific Gas & Electric Company,,"published, point (low)",,14.0,28.0,42.0,18.2,42.0,71.4
+S049,NTT,NTT,colocation,NTT Silicon Valley SV1 Data Center; NTT Silicon Valley data center campus,Santa Clara County,Silicon Valley Power,new_multistory,published (high),,16.0,16.0,16.0,20.8,24.0,27.2
+S055,STACK Infrastructure,STACK Infrastructure,colocation,STACK Infrastructure; Stack Infrastructure,Santa Clara County,Pacific Gas & Electric Company,legacy,estimate,,4.27,14.7,23.73,5.54,22.05,40.34
+S003,Hurricane Electric,Hurricane Electric,colocation,Hurricane Electric Fremont 2,Alameda County,Pacific Gas & Electric Company,legacy,estimate,,4.15,14.32,23.11,5.4,21.48,39.29
+S008,NTT,NTT,colocation,RagingWire CA3,Sacramento County,Sacramento Municipal Utility District,legacy,published (high),,14.0,14.0,14.0,18.2,21.0,23.8
+S020,Csquare,Csquare,colocation,Csquare SFO1,Santa Clara County,Silicon Valley Power,legacy,estimate,15.2,4.04,13.91,22.46,5.25,20.87,38.17
+S047,Microsoft,Digital Realty,cloud,Microsoft,Santa Clara County,Silicon Valley Power,legacy,estimate,,3.82,13.17,21.25,4.97,19.75,36.12
+S005,Kaiser Permanente,Kaiser Permanente,enterprise,Kaiser Data Center,Napa County,Pacific Gas & Electric Company,legacy,estimate,,3.73,12.86,20.76,4.85,19.29,35.29
+S051,Prime,Prime,colocation,Prime Santa Clara,Santa Clara County,Silicon Valley Power,new_multistory,estimate,10.0,8.87,12.41,16.92,11.54,18.62,28.77
+S032,Digital Realty,Digital Realty,colocation,Digital Realty Silicon Valley SJC34,Santa Clara County,Silicon Valley Power,legacy,estimate,,2.96,10.21,16.48,3.85,15.32,28.01
+S035,Equinix,Equinix,colocation,Equinix SV14; Equinix SV15; Equinix SV16; Equinix SV17,Santa Clara County,Silicon Valley Power,legacy,estimate,,2.91,10.04,16.21,3.79,15.07,27.56
+S037,Equinix,Equinix,colocation,Equinix SV4,Santa Clara County,Pacific Gas & Electric Company,legacy,estimate,,2.8,9.67,15.6,3.65,14.5,26.52
+S040,Equinix,Equinix,colocation,Equinix San Jose SV3,Santa Clara County,Pacific Gas & Electric Company,legacy,estimate,,2.51,8.67,13.98,3.27,13.0,23.77
+S012,Digital Realty,Digital Realty,colocation,Digital Realty San Francisco SFO10,San Francisco County,Pacific Gas & Electric Company,legacy,estimate,,2.4,8.29,13.37,3.12,12.43,22.73
+S054,Rackspace,Hines,colocation,,Santa Clara County,Pacific Gas & Electric Company,legacy,estimate,,2.34,8.06,13.01,3.04,12.09,22.11
+S009,QTS,QTS,colocation,QTS Sacramento,Sacramento County,Sacramento Municipal Utility District,legacy,estimate,,2.07,7.13,11.5,2.69,10.69,19.55
+S017,CoreSite,CoreSite,colocation,CoreSite SV2,Santa Clara County,Pacific Gas & Electric Company,legacy,estimate,,2.06,7.11,11.47,2.68,10.66,19.49
+S027,Digital Realty,Digital Realty,colocation,Digital Realty Silicon Valley SJC10; Digital Realty Silicon Valley SJC15,Santa Clara County,Silicon Valley Power,legacy,estimate,,1.87,6.45,10.41,2.43,9.68,17.7
+S041,Equinix,Equinix,colocation,Equinix Santa Clara SV2,Santa Clara County,Silicon Valley Power,legacy,estimate,,1.86,6.41,10.34,2.42,9.61,17.58
+S015,Cologix,Cologix,colocation,Cologix Santa Clara SV1 Data Center,Santa Clara County,Silicon Valley Power,legacy,estimate,,1.85,6.37,10.29,2.4,9.56,17.49
+S046,Lumen Technologies,Lumen Technologies,colocation,Lumen Sunnyvale 1,Santa Clara County,Pacific Gas & Electric Company,legacy,estimate,,1.77,6.09,9.83,2.3,9.14,16.72
+S021,Csquare,Csquare,colocation,Csquare SFO2,Santa Clara County,Silicon Valley Power,legacy,published (medium),,6.0,6.0,6.0,7.8,9.0,10.2
+S048,NTT,NTT,colocation,,Santa Clara County,Pacific Gas & Electric Company,legacy,estimate,,1.72,5.95,9.59,2.24,8.92,16.31
+S011,Digital Realty,Digital Realty,colocation,360 Spear Street Data Center; 365 Main Street Data Center,San Francisco County,Pacific Gas & Electric Company,legacy,estimate,,1.69,5.84,9.42,2.2,8.76,16.02
+S022,Csquare,Csquare,colocation,Csquare SFO3,Santa Clara County,Pacific Gas & Electric Company,legacy,estimate,,1.63,5.63,9.08,2.12,8.44,15.43
+S004,XO (Verizon),XO (Verizon),colocation,XO Fremont,Alameda County,Pacific Gas & Electric Company,legacy,estimate,,1.51,5.2,8.39,1.96,7.8,14.27
+S050,OpenColo,OpenColo,colocation,OpenColo,Santa Clara County,Silicon Valley Power,legacy,estimate,,1.5,5.17,8.35,1.95,7.76,14.19
+S023,Csquare,Csquare,colocation,Csquare SFO4,Santa Clara County,Silicon Valley Power,legacy,estimate,,1.36,4.7,7.59,1.77,7.06,12.9
+S057,SV Colo,SV Colo,colocation,SV Colo,Santa Clara County,Silicon Valley Power,legacy,estimate,,1.32,4.56,7.36,1.72,6.84,12.51
+S063,PG&E,PG&E,enterprise,PG&E Datacenter,Solano County,Pacific Gas & Electric Company,legacy,estimate,,1.27,4.37,7.05,1.65,6.55,11.98
+S010,Data Canopy,Data Canopy,colocation,,San Francisco County,Pacific Gas & Electric Company,,"published, point (low)",,2.15,4.3,6.45,2.8,6.45,10.96
+S042,Evocative,Evocative,colocation,Evocative Santa Clara SJC11,Santa Clara County,Silicon Valley Power,legacy,estimate,,1.18,4.06,6.56,1.53,6.09,11.15
+S031,Digital Realty,Digital Realty,colocation,Digital Realty Silicon Valley SJC30,Santa Clara County,Silicon Valley Power,legacy,estimate,,1.11,3.83,6.19,1.45,5.75,10.52
+S025,Dell,Dell,enterprise,Dell 350 Holger Way,Santa Clara County,Pacific Gas & Electric Company,legacy,estimate,,1.04,3.58,5.77,1.35,5.37,9.82
+S028,Digital Realty,Digital Realty,colocation,Digital Realty Silicon Valley SJC11,Santa Clara County,Silicon Valley Power,legacy,estimate,,1.01,3.48,5.61,1.31,5.22,9.54
+S029,Digital Realty,Digital Realty,colocation,Digital Realty Silicon Valley SJC16,Santa Clara County,Silicon Valley Power,legacy,estimate,,0.97,3.36,5.42,1.27,5.04,9.21
+S030,Digital Realty,Digital Realty,colocation,Digital Realty Silicon Valley SJC29,Santa Clara County,Silicon Valley Power,legacy,estimate,,0.91,3.13,5.05,1.18,4.69,8.58
+S053,QTS,QTS,colocation,QTS Santa Clara 2,Santa Clara County,Silicon Valley Power,legacy,estimate,,0.84,2.91,4.69,1.1,4.36,7.98
+S002,Hurricane Electric,Hurricane Electric,colocation,Hurricane Electric Fremont 1,Alameda County,Pacific Gas & Electric Company,legacy,estimate,,0.77,2.66,4.29,1.0,3.99,7.29
+S001,Digital Realty,Digital Realty,colocation,Digital Realty,Alameda County,Pacific Gas & Electric Company,legacy,estimate,,0.74,2.53,4.09,0.96,3.8,6.95
+S052,QTS,QTS,colocation,QTS Santa Clara 1,Santa Clara County,Silicon Valley Power,legacy,estimate,,0.73,2.51,4.05,0.95,3.76,6.88
+S013,Digital West,Digital West,colocation,Digital West Data Center,San Luis Obispo County,Pacific Gas & Electric Company,,"published, point (low)",,1.25,2.5,3.75,1.62,3.75,6.38
+S006,EdgeConneX,EdgeConneX,colocation,Edgeconnex Data Center,Sacramento County,Sacramento Municipal Utility District,legacy,estimate,2.0,0.67,2.32,3.74,0.87,3.47,6.35
+S024,DataBank,DataBank,colocation,DataBank Santa Clara SFO1,Santa Clara County,Silicon Valley Power,legacy,estimate,,0.61,2.12,3.41,0.8,3.17,5.8
+S045,Lumen Technologies,Lumen Technologies,colocation,Lumen Santa Clara,Santa Clara County,Silicon Valley Power,legacy,estimate,,0.58,2.01,3.24,0.76,3.01,5.51
+S043,Evocative,Evocative,colocation,Santa Clara Data Center (SJC3),Santa Clara County,Silicon Valley Power,legacy,estimate,,0.57,1.98,3.19,0.75,2.97,5.43
+S016,Colovore,Colovore,colocation,Colovore,Santa Clara County,Silicon Valley Power,legacy,estimate,6.0,0.55,1.91,3.08,0.72,2.86,5.24
+S038,Equinix,Equinix,colocation,Equinix SV6,Santa Clara County,Pacific Gas & Electric Company,legacy,estimate,,0.5,1.71,2.76,0.65,2.57,4.7
+S059,StratCap,StratCap,colocation,,Santa Clara County,Silicon Valley Power,legacy,estimate,,0.43,1.49,2.41,0.56,2.24,4.09
+S044,Lumen Technologies,Lumen Technologies,colocation,Lumen,Santa Clara County,Silicon Valley Power,legacy,estimate,,0.36,1.25,2.02,0.47,1.88,3.43
+S039,Equinix,Equinix,colocation,Equinix SV8,Santa Clara County,City of Palo Alto,legacy,estimate,,0.28,0.95,1.53,0.36,1.43,2.61
+S058,Stanford University,Stanford University,academic,Northwest Data Center and Communications Hub,Santa Clara County,Pacific Gas & Electric Company,legacy,estimate,,0.23,0.8,1.29,0.3,1.2,2.2
+S064,Yosemite Community College District,Yosemite Community College District,academic,Modesto Junior College West Data Center,Stanislaus County,Modesto Irrigation District,legacy,estimate,,0.14,0.48,0.77,0.18,0.71,1.3
