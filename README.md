@@ -87,7 +87,6 @@ Run the scripts in order from the project folder:
 .venv/bin/python scripts/08_spot_check_maps.py     # review maps on aerial photos for the 5 spot-check sites
 .venv/bin/python scripts/09_deliverables.py        # final maps and exposure tables
 .venv/bin/python scripts/10_project_report.py      # full project summary as a PDF
-.venv/bin/python scripts/11_ai_use_report.py       # AI use statement as a PDF
 ```
 
 Tables are written to `outputs/tables/`. The 2019 and 2020 shutoffs exist only as PDF reports, so they were read by hand; the result is in `config/psps_2018_2020_review.csv`. Every dollar input, with its source, is in `config/pricing_inputs.csv`. Every choice behind them is logged in `notes/decisions.md`.
