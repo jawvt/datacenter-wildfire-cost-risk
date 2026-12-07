@@ -68,6 +68,7 @@ Run the scripts in order from the project folder:
 .venv/bin/python scripts/04_direct_hazard.py      # fire hazard measures per site
 .venv/bin/python scripts/05_psps_exposure.py      # power shutoff record per site
 .venv/bin/python scripts/06_price_exposure.py      # expected annual cost per site, operator and owner
+.venv/bin/python scripts/07_validate.py            # check direct loss against FEMA's National Risk Index
 ```
 
 Tables are written to `outputs/tables/`. The 2019 and 2020 shutoffs exist only as PDF reports, so they were read by hand; the result is in `config/psps_2018_2020_review.csv`. Every dollar input, with its source, is in `config/pricing_inputs.csv`. Every choice behind them is logged in `notes/decisions.md`.

@@ -85,17 +85,18 @@ def now_utc() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def fetch_feature_layer(layer: str, page: int = 1000) -> tuple[gpd.GeoDataFrame, dict]:
-    """Download every feature of an ArcGIS feature layer, in pages, as WGS84 (EPSG:4326)."""
+def fetch_feature_layer(layer: str, page: int = 1000, where: str = "1=1",
+                        fields: str = "*") -> tuple[gpd.GeoDataFrame, dict]:
+    """Download the features of an ArcGIS feature layer matching `where`, in pages, as WGS84 (EPSG:4326)."""
     meta = requests.get(layer, params={"f": "json"}, headers=UA, timeout=60).json()
-    count = requests.get(f"{layer}/query", params={"where": "1=1", "returnCountOnly": "true", "f": "json"},
+    count = requests.get(f"{layer}/query", params={"where": where, "returnCountOnly": "true", "f": "json"},
                          headers=UA, timeout=60).json()["count"]
     parts = []
     for offset in range(0, count, page):
         for attempt in range(3):
             try:
                 r = requests.get(f"{layer}/query", headers=UA, timeout=600, params={
-                    "where": "1=1", "outFields": "*", "outSR": "4326", "f": "geojson",
+                    "where": where, "outFields": fields, "outSR": "4326", "f": "geojson",
                     "orderByFields": "OBJECTID", "resultOffset": offset, "resultRecordCount": page})
                 r.raise_for_status()
                 parts.append(gpd.GeoDataFrame.from_features(r.json()["features"], crs=4326))
@@ -115,12 +116,15 @@ def fetch_feature_layer(layer: str, page: int = 1000) -> tuple[gpd.GeoDataFrame,
         "layer_last_edited_utc": (datetime.fromtimestamp(last_edit_ms / 1000, timezone.utc)
                                   .isoformat(timespec="seconds") if last_edit_ms else None),
         "feature_count": count,
+        "where": where,
+        "out_fields": fields,
         "fields": [f["name"] for f in meta.get("fields", [])],
     }
     return gdf, info
 
 
-def save_layer(layer: str, out_dir: Path, name: str, page: int = 1000) -> None:
+def save_layer(layer: str, out_dir: Path, name: str, page: int = 1000, where: str = "1=1",
+               fields: str = "*") -> None:
     """Save a feature layer unchanged (format only: GeoPackage) with a download_info file."""
     out_file = out_dir / f"{name}.gpkg"
     if out_file.exists():
@@ -128,7 +132,7 @@ def save_layer(layer: str, out_dir: Path, name: str, page: int = 1000) -> None:
         return
     out_dir.mkdir(parents=True, exist_ok=True)
     print(f"{name}: downloading")
-    gdf, info = fetch_feature_layer(layer, page)
+    gdf, info = fetch_feature_layer(layer, page, where, fields)
     gdf.to_file(out_file, driver="GPKG")
     (out_dir / f"{name}_download_info.json").write_text(json.dumps(info, indent=2))
     print(f"{name}: {len(gdf):,} features, layer last edited {info['layer_last_edited_utc']}")
@@ -304,6 +308,21 @@ def download_pge_tariff() -> None:
         print(f"PG&E B-20 tariff: {i['bytes'] / 1e6:.1f} MB")
 
 
+NRI_FIELDS = ("OBJECTID,STATEABBRV,COUNTY,STCOFIPS,TRACTFIPS,BUILDVALUE,AREA,NRI_VER,WFIR_EVNTS,WFIR_AFREQ,"
+              "WFIR_EXP_AREA,WFIR_EXPB,WFIR_HLRB,WFIR_EALB,WFIR_EALT,WFIR_EALS,WFIR_EALR,WFIR_ALRB,"
+              "WFIR_RISKS,WFIR_RISKR")
+
+
+def download_fema_nri() -> None:
+    """FEMA National Risk Index (December 2025), California census tracts, wildfire fields only.
+
+    FEMA's file downloads refuse scripts, so this reads FEMA's own ArcGIS feature service.
+    """
+    save_layer("https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/"
+               "National_Risk_Index_Census_Tracts/FeatureServer/0", RAW / "fema_nri",
+               "nri_census_tracts_ca_wildfire", page=500, where="STATEABBRV='CA'", fields=NRI_FIELDS)
+
+
 DATASETS = {
     "cec": download_cec_utility_areas,
     "fhsz": download_fhsz,
@@ -313,6 +332,7 @@ DATASETS = {
     "psps": download_pge_psps,
     "hftd": download_hftd,
     "tariff": download_pge_tariff,
+    "nri": download_fema_nri,
 }
 
 if __name__ == "__main__":
