@@ -24,7 +24,7 @@ Almost none of the data center capacity in the study area sits in a fire hazard 
 
 ## AI use
 
-This project was built with Claude (Anthropic) through Claude Code. I set the question and made every decision that affects the results; Claude wrote and ran the code and drafted the documents. The [AI use statement](outputs/ai_use.pdf) explains the split using the 4D framework from Anthropic's AI Fluency course (Delegation, Description, Discernment, Diligence).
+This project was built with Claude (Anthropic) through Claude Code. I set the question and made every decision that affects the results; Claude wrote and ran the code and drafted the documents. The [AI use statement](ai_use.pdf) explains the split using the 4D framework from Anthropic's AI Fluency course (Delegation, Description, Discernment, Diligence).
 
 ## How the costs are measured
 

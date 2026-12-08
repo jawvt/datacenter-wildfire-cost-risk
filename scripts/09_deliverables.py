@@ -1,7 +1,7 @@
 """Build the final maps and exposure tables (Phase 8).
 
-Maps (maps/), in one plain style: Times New Roman, black and gray only, at most 5 legend classes,
-and titles that state the finding. "High exposure" is marked in black; other sites are gray:
+Maps (maps/), in one style: Times New Roman, a muted gray county basemap, one accent color for "high
+exposure", at most 5 legend classes, and titles that state the finding:
 1. maps/1_statewide_hazard.png: facilities over the state's High and Very High fire hazard zones.
 2. maps/2_bay_area_shutoffs.png: Bay Area close-up with every PG&E de-energized area, 2021 to 2026.
 3. maps/3_expected_cost.png: facilities by expected annual cost (middle case), with a Central Coast inset.
@@ -36,18 +36,17 @@ TABLES = ROOT / "outputs/tables"
 CRS = 3310
 CASES = ["low", "mid", "high"]
 
-# Style: Times New Roman, black and gray only.
+# Style
 FONT = "Times New Roman"
-ACCENT = "#000000"          # high exposure
-SITE = "#8c8c8c"            # other data centers
-LAND = "#ffffff"
-COUNTY_LINE = "#cccccc"
-STATE_LINE = "#000000"
-HAZ_HIGH = "#d9d9d9"        # light gray
-HAZ_VERY_HIGH = "#a6a6a6"   # mid gray
-SHUTOFF = "#bfbfbf"         # gray
-HFTD_LINE = "#808080"
-TEXT = "#000000"
+ACCENT = "#d9480f"          # high exposure
+SITE = "#343a40"            # other data centers
+LAND = "#f1f3f5"
+COUNTY_LINE = "#ffffff"
+STATE_LINE = "#adb5bd"
+HAZ_HIGH = "#d8c9b0"        # muted tan
+HAZ_VERY_HIGH = "#a68a64"   # darker muted brown
+SHUTOFF = "#8fa8c2"         # muted steel blue
+HFTD_LINE = "#868e96"
 plt.rcParams.update({"font.family": FONT, "font.size": 9,
                      "text.parse_math": False,  # dollar signs are text, not math
                      "hatch.linewidth": 0.4})
@@ -87,9 +86,9 @@ def scalebar(ax, km: int, loc=(0.04, 0.04)):
     y0, y1 = ax.get_ylim()
     x = x0 + loc[0] * (x1 - x0)
     y = y0 + loc[1] * (y1 - y0)
-    ax.plot([x, x + km * 1000], [y, y], color=TEXT, linewidth=1, solid_capstyle="butt")
+    ax.plot([x, x + km * 1000], [y, y], color="#495057", linewidth=2, solid_capstyle="butt")
     ax.text(x + km * 500, y + 0.012 * (y1 - y0), f"{km} km", ha="center", va="bottom", fontsize=8,
-            color=TEXT)
+            color="#495057")
 
 
 def finish(ax, extent=None):
@@ -101,11 +100,11 @@ def finish(ax, extent=None):
 
 def title(fig, main: str, sub: str):
     main = textwrap.fill(main, 62)
-    fig.text(0.02, 0.975, main, fontsize=14, fontweight="bold", va="top", color=TEXT)
+    fig.text(0.02, 0.975, main, fontsize=14, fontweight="bold", va="top")
     y = 0.975 - 0.03 * (main.count("\n") + 1) - 0.008
     fig.text(0.02, y, "\n".join(textwrap.fill(line, 105) for line in sub.split("\n")), fontsize=9.5,
-             color=TEXT, va="top")
-    fig.text(0.02, 0.008, textwrap.fill(SOURCES, 170), fontsize=6.5, color=TEXT, va="bottom")
+             color="#495057", va="top")
+    fig.text(0.02, 0.008, textwrap.fill(SOURCES, 170), fontsize=6.5, color="#868e96", va="bottom")
 
 
 def mw_size(mw):
@@ -127,10 +126,10 @@ def map_statewide(sites, counties, state):
     basemap(ax, counties, state)
     fhsz[fhsz.FHSZ.astype(int) == 2].plot(ax=ax, color=HAZ_HIGH, linewidth=0)
     fhsz[fhsz.FHSZ.astype(int) == 3].plot(ax=ax, color=HAZ_VERY_HIGH, linewidth=0)
-    study.boundary.plot(ax=ax, color=TEXT, linewidth=0.7, linestyle="--")
+    study.boundary.plot(ax=ax, color=SITE, linewidth=0.7, linestyle="--")
     near = sites.dist_fhsz_any_m <= 1000
     pts = sites.set_geometry("pt")
-    pts[~near].plot(ax=ax, markersize=mw_size(pts[~near].it_mw_mid), color=SITE,
+    pts[~near].plot(ax=ax, markersize=mw_size(pts[~near].it_mw_mid), color=SITE, alpha=0.75,
                     edgecolor="white", linewidth=0.4)
     pts[near].plot(ax=ax, markersize=mw_size(pts[near].it_mw_mid), color=ACCENT, edgecolor="white",
                    linewidth=0.4)
@@ -138,7 +137,7 @@ def map_statewide(sites, counties, state):
     scalebar(ax, 200, loc=(0.06, 0.05))
     legend = [Patch(color=HAZ_VERY_HIGH, label="Very High fire hazard zone"),
               Patch(color=HAZ_HIGH, label="High fire hazard zone"),
-              Line2D([], [], color=TEXT, ls="--", lw=0.8, label="Study area (PG&E and Bay Area city utilities)"),
+              Line2D([], [], color=SITE, ls="--", lw=0.8, label="Study area (PG&E and Bay Area city utilities)"),
               Line2D([], [], marker="o", ls="", color=SITE, ms=7, label="Data center (size = IT MW)"),
               Line2D([], [], marker="o", ls="", color=ACCENT, ms=7, label="Within 1 km of a fire hazard zone")]
     ax.legend(handles=legend, loc="upper right", frameon=False, fontsize=8.5)
@@ -162,21 +161,21 @@ def map_bay_shutoffs(sites, counties, state):
 
     fig, ax = plt.subplots(figsize=(8.5, 10))
     basemap(ax, counties, state)
-    hftd.plot(ax=ax, facecolor="none", edgecolor=HFTD_LINE, hatch="////", linewidth=0)
-    areas.plot(ax=ax, color=SHUTOFF, alpha=0.6, linewidth=0)
+    hftd.plot(ax=ax, facecolor="none", edgecolor="#adb5bd", hatch="////", linewidth=0)
+    areas.plot(ax=ax, color=SHUTOFF, alpha=0.55, linewidth=0)
     hit = sites.reviewed_events_2018_2020 > 0
     pts = sites.set_geometry("pt")
-    pts[~hit].plot(ax=ax, markersize=mw_size(pts[~hit].it_mw_mid), color=SITE,
+    pts[~hit].plot(ax=ax, markersize=mw_size(pts[~hit].it_mw_mid), color=SITE, alpha=0.75,
                    edgecolor="white", linewidth=0.4)
     pts[hit].plot(ax=ax, markersize=mw_size(pts[hit].it_mw_mid), color=ACCENT, edgecolor="white", linewidth=0.4)
     for _, r in sites[hit].iterrows():
         label = "Kaiser, Napa" if r.operator.startswith("Kaiser") else f"{r.operator} Great Oaks campus"
         ax.annotate(label, (r.pt.x, r.pt.y), xytext=(8, 6), textcoords="offset points", fontsize=8.5,
-                    color=TEXT)
+                    color=ACCENT, fontweight="bold")
     finish(ax, BAY_EXTENT)
     scalebar(ax, 20, loc=(0.72, 0.04))
-    legend = [Patch(color=SHUTOFF, alpha=0.6, label=f"PG&E de-energized area, {events} events 2021-2026"),
-              Patch(facecolor="none", edgecolor=HFTD_LINE, hatch="////", label="CPUC fire-threat Tier 2 or 3"),
+    legend = [Patch(color=SHUTOFF, alpha=0.7, label=f"PG&E de-energized area, {events} events 2021-2026"),
+              Patch(facecolor="none", edgecolor="#adb5bd", hatch="////", label="CPUC fire-threat Tier 2 or 3"),
               Line2D([], [], marker="o", ls="", color=SITE, ms=7, label="Data center (size = IT MW)"),
               Line2D([], [], marker="o", ls="", color=ACCENT, ms=7,
                      label="Possible shutoff in October 2019 (high case only)")]
@@ -192,7 +191,7 @@ def map_bay_shutoffs(sites, counties, state):
 
 # Map 3 -------------------------------------------------------------------------------------------
 COST_CLASSES = [  # (label, lower bound, upper bound, size, color)
-    ("$0", -1, 0.5, 10, "#d9d9d9"),
+    ("$0", -1, 0.5, 10, "#ced4da"),
     ("Under $1,000 a year", 0.5, 1000, 22, SITE),
     ("$1,000 to $10,000", 1000, 10000, 80, SITE),
     ("Over $10,000", 10000, float("inf"), 220, ACCENT),
@@ -218,7 +217,7 @@ def label_top(ax, sites, extent):
         r = sites[sites.site_id == sid].iloc[0]
         if extent[0] <= r.pt.x <= extent[2] and extent[1] <= r.pt.y <= extent[3]:
             ax.annotate(f"{name}\n${r.total_usd_mid:,.0f}", (r.pt.x, r.pt.y), xytext=offset,
-                        textcoords="offset points", fontsize=8, color=TEXT)
+                        textcoords="offset points", fontsize=8, color="#212529")
 
 
 def map_cost(sites, counties, state):
@@ -236,8 +235,7 @@ def map_cost(sites, counties, state):
     finish(inset, COAST_EXTENT)
     for s in inset.spines.values():
         s.set_visible(True)
-        s.set_color(TEXT)
-        s.set_linewidth(0.6)
+        s.set_color("#adb5bd")
     inset.set_axis_on()
     inset.set_xticks([])
     inset.set_yticks([])
