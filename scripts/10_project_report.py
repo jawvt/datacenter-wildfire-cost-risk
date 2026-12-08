@@ -18,13 +18,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT
+from reportlab.lib.enums import TA_CENTER, TA_LEFT
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import inch
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import (CondPageBreak, HRFlowable, Image, KeepTogether, ListFlowable, ListItem, PageBreak,
+from reportlab.platypus import (CondPageBreak, Image, KeepTogether, ListFlowable, ListItem, PageBreak,
                                 Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,11 +33,11 @@ MAPS = ROOT / "maps"
 CONFIG = ROOT / "config"
 OUT = ROOT / "outputs/project_summary.pdf"
 
-ACCENT = "#d9480f"   # same accent as the maps: high exposure
-INK = "#222222"
-MUTED = "#666666"
-RULE = "#cccccc"
-SHADE = "#f3f3f3"
+# Plain style: Times New Roman, black text, thin black rules, no fills.
+ACCENT = "#000000"
+INK = "#000000"
+MUTED = "#000000"
+RULE = "#000000"
 CASES = ["low", "mid", "high"]
 REPO = "https://github.com/jawvt/datacenter-wildfire-cost-risk"
 AUTHOR = "Alex Wood"
@@ -56,46 +56,48 @@ SITE_LABELS = {
 }
 
 # ---------------------------------------------------------------- fonts and styles
-FONT_DIR = Path(matplotlib.get_data_path()) / "fonts/ttf"
-pdfmetrics.registerFont(TTFont("DV", FONT_DIR / "DejaVuSans.ttf"))
-pdfmetrics.registerFont(TTFont("DV-B", FONT_DIR / "DejaVuSans-Bold.ttf"))
-pdfmetrics.registerFont(TTFont("DV-I", FONT_DIR / "DejaVuSans-Oblique.ttf"))
-pdfmetrics.registerFont(TTFont("DV-BI", FONT_DIR / "DejaVuSans-BoldOblique.ttf"))
-pdfmetrics.registerFontFamily("DV", normal="DV", bold="DV-B", italic="DV-I", boldItalic="DV-BI")
-plt.rcParams.update({"font.family": "DejaVu Sans", "text.parse_math": False})
+# Times New Roman from the system (macOS path first). Elsewhere, reportlab's built-in Times.
+FONT_DIR = Path("/System/Library/Fonts/Supplemental")
+if (FONT_DIR / "Times New Roman.ttf").exists():
+    pdfmetrics.registerFont(TTFont("TNR", FONT_DIR / "Times New Roman.ttf"))
+    pdfmetrics.registerFont(TTFont("TNR-B", FONT_DIR / "Times New Roman Bold.ttf"))
+    pdfmetrics.registerFont(TTFont("TNR-I", FONT_DIR / "Times New Roman Italic.ttf"))
+    pdfmetrics.registerFont(TTFont("TNR-BI", FONT_DIR / "Times New Roman Bold Italic.ttf"))
+    pdfmetrics.registerFontFamily("TNR", normal="TNR", bold="TNR-B", italic="TNR-I", boldItalic="TNR-BI")
+    FONT, BOLD, ITALIC = "TNR", "TNR-B", "TNR-I"
+else:
+    FONT, BOLD, ITALIC = "Times-Roman", "Times-Bold", "Times-Italic"
+plt.rcParams.update({"font.family": "Times New Roman", "text.parse_math": False})
 
 S = {
-    "kicker": ParagraphStyle("kicker", fontName="DV-B", fontSize=8.5, leading=11, textColor=ACCENT,
-                             spaceAfter=6),
-    "title": ParagraphStyle("title", fontName="DV-B", fontSize=21, leading=26, textColor=INK, spaceAfter=8),
-    "subtitle": ParagraphStyle("subtitle", fontName="DV", fontSize=10.5, leading=14.5, textColor=MUTED,
-                               spaceAfter=14),
-    "cover_title": ParagraphStyle("cover_title", fontName="DV-B", fontSize=27, leading=34, textColor=INK,
-                                  spaceAfter=12),
-    "cover_subtitle": ParagraphStyle("cover_subtitle", fontName="DV", fontSize=14, leading=19, textColor=MUTED,
-                                     spaceAfter=10),
-    "cover_meta": ParagraphStyle("cover_meta", fontName="DV", fontSize=10.5, leading=15, textColor=INK),
-    "cover_name": ParagraphStyle("cover_name", fontName="DV-B", fontSize=15, leading=20, textColor=INK,
-                                 spaceAfter=2),
-    "h1": ParagraphStyle("h1", fontName="DV-B", fontSize=13.5, leading=17, textColor=INK, spaceBefore=12,
+    "title": ParagraphStyle("title", fontName=BOLD, fontSize=16, leading=20, textColor=INK, spaceAfter=6),
+    "subtitle": ParagraphStyle("subtitle", fontName=FONT, fontSize=11, leading=14, textColor=INK,
+                               spaceAfter=12),
+    "cover_title": ParagraphStyle("cover_title", fontName=BOLD, fontSize=18, leading=23, textColor=INK,
+                                  alignment=TA_CENTER, spaceAfter=10),
+    "cover_subtitle": ParagraphStyle("cover_subtitle", fontName=FONT, fontSize=12, leading=16, textColor=INK,
+                                     alignment=TA_CENTER, spaceAfter=10),
+    "cover_meta": ParagraphStyle("cover_meta", fontName=FONT, fontSize=11, leading=15, textColor=INK,
+                                 alignment=TA_CENTER),
+    "h1": ParagraphStyle("h1", fontName=BOLD, fontSize=13, leading=16, textColor=INK, spaceBefore=12,
                          spaceAfter=6),
-    "h2": ParagraphStyle("h2", fontName="DV-B", fontSize=10.5, leading=14, textColor=INK, spaceBefore=8,
+    "h2": ParagraphStyle("h2", fontName=BOLD, fontSize=11, leading=14, textColor=INK, spaceBefore=8,
                          spaceAfter=3),
-    "body": ParagraphStyle("body", fontName="DV", fontSize=9.3, leading=13.2, textColor=INK, spaceAfter=6,
+    "body": ParagraphStyle("body", fontName=FONT, fontSize=11, leading=14.5, textColor=INK, spaceAfter=6,
                            alignment=TA_LEFT),
-    "lead": ParagraphStyle("lead", fontName="DV", fontSize=11, leading=15.5, textColor=INK, spaceAfter=8),
-    "question": ParagraphStyle("question", fontName="DV-B", fontSize=12, leading=16, textColor=INK,
-                               leftIndent=12, borderPadding=(6, 8, 6, 8), spaceBefore=6, spaceAfter=10),
-    "formula": ParagraphStyle("formula", fontName="DV", fontSize=9.3, leading=13.5, textColor=INK,
-                              leftIndent=12, spaceAfter=4),
-    "cell": ParagraphStyle("cell", fontName="DV", fontSize=8.2, leading=10.6, textColor=INK),
-    "cellb": ParagraphStyle("cellb", fontName="DV-B", fontSize=8.2, leading=10.6, textColor=INK),
-    "cellr": ParagraphStyle("cellr", fontName="DV", fontSize=8.2, leading=10.6, textColor=INK, alignment=2),
-    "cellrb": ParagraphStyle("cellrb", fontName="DV-B", fontSize=8.2, leading=10.6, textColor=INK,
+    "lead": ParagraphStyle("lead", fontName=FONT, fontSize=11, leading=14.5, textColor=INK, spaceAfter=8),
+    "question": ParagraphStyle("question", fontName=ITALIC, fontSize=11, leading=14.5, textColor=INK,
+                               leftIndent=24, spaceBefore=4, spaceAfter=8),
+    "formula": ParagraphStyle("formula", fontName=FONT, fontSize=11, leading=14.5, textColor=INK,
+                              leftIndent=24, spaceAfter=4),
+    "cell": ParagraphStyle("cell", fontName=FONT, fontSize=9.5, leading=11.5, textColor=INK),
+    "cellb": ParagraphStyle("cellb", fontName=BOLD, fontSize=9.5, leading=11.5, textColor=INK),
+    "cellr": ParagraphStyle("cellr", fontName=FONT, fontSize=9.5, leading=11.5, textColor=INK, alignment=2),
+    "cellrb": ParagraphStyle("cellrb", fontName=BOLD, fontSize=9.5, leading=11.5, textColor=INK,
                              alignment=2),
-    "big": ParagraphStyle("big", fontName="DV-B", fontSize=22, leading=26, textColor=ACCENT),
-    "bigtext": ParagraphStyle("bigtext", fontName="DV", fontSize=8.6, leading=11.6, textColor=INK),
-    "caption": ParagraphStyle("caption", fontName="DV-I", fontSize=7.8, leading=10.2, textColor=MUTED,
+    "big": ParagraphStyle("big", fontName=BOLD, fontSize=14, leading=17, textColor=INK),
+    "bigtext": ParagraphStyle("bigtext", fontName=FONT, fontSize=10, leading=12.5, textColor=INK),
+    "caption": ParagraphStyle("caption", fontName=ITALIC, fontSize=9.5, leading=12, textColor=INK,
                               spaceBefore=3, spaceAfter=8),
 }
 
@@ -110,16 +112,16 @@ def P(text: str, style: str = "body") -> Paragraph:
 
 def bullets(items: list[str], style: str = "body") -> ListFlowable:
     return ListFlowable([ListItem(P(t, style), leftIndent=12) for t in items], bulletType="bullet",
-                        start="•", leftIndent=12, bulletFontName="DV", bulletFontSize=8)
+                        start="•", leftIndent=12, bulletFontName=FONT, bulletFontSize=9)
 
 
 def numbered(items: list[str]) -> ListFlowable:
     return ListFlowable([ListItem(P(t), leftIndent=16) for t in items], bulletType="1",
-                        leftIndent=16, bulletFontName="DV-B", bulletFontSize=9)
+                        leftIndent=16, bulletFontName=FONT, bulletFontSize=11)
 
 
 def grid(rows: list[list], widths: list[float], right_cols: tuple = (), bold_last: bool = False) -> Table:
-    """A plain table: header row in bold on a light band, thin rules, numbers aligned right."""
+    """A plain table: bold header, thin black rules, numbers aligned right."""
     out = []
     for r, row in enumerate(rows):
         cells = []
@@ -131,9 +133,9 @@ def grid(rows: list[list], widths: list[float], right_cols: tuple = (), bold_las
         out.append(cells)
     t = Table(out, colWidths=[w * inch for w in widths], repeatRows=1)
     style = [
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor(SHADE)),
-        ("LINEBELOW", (0, 0), (-1, 0), 0.6, colors.HexColor(INK)),
-        ("LINEBELOW", (0, 1), (-1, -1), 0.3, colors.HexColor(RULE)),
+        ("LINEABOVE", (0, 0), (-1, 0), 0.6, colors.HexColor(INK)),
+        ("LINEBELOW", (0, 0), (-1, 0), 0.4, colors.HexColor(INK)),
+        ("LINEBELOW", (0, -1), (-1, -1), 0.6, colors.HexColor(INK)),
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
         ("TOPPADDING", (0, 0), (-1, -1), 3),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
@@ -141,7 +143,7 @@ def grid(rows: list[list], widths: list[float], right_cols: tuple = (), bold_las
         ("RIGHTPADDING", (0, 0), (-1, -1), 4),
     ]
     if bold_last:
-        style.append(("LINEABOVE", (0, -1), (-1, -1), 0.6, colors.HexColor(INK)))
+        style.append(("LINEABOVE", (0, -1), (-1, -1), 0.4, colors.HexColor(INK)))
     t.setStyle(TableStyle(style))
     return t
 
@@ -242,7 +244,7 @@ def concentration_chart(n: dict) -> Image:
     cum = (pd.Series(vals).cumsum() / n["total_mid"]).tolist()
     fig, ax = plt.subplots(figsize=(7.0, 3.6), dpi=220)
     ypos = range(len(vals))[::-1]
-    col = [ACCENT if i < 5 else "#b8b8b8" for i in range(len(vals))]
+    col = ["#000000" if i < 5 else "#a6a6a6" for i in range(len(vals))]
     ax.barh(list(ypos), vals, color=col, height=0.66)
     for y, v, c in zip(ypos, vals, cum):
         ax.text(v + n["total_mid"] * 0.006, y, f"${v:,.0f}  ({c:.0%} cumulative)", va="center", fontsize=7.6,
@@ -252,7 +254,7 @@ def concentration_chart(n: dict) -> Image:
     ax.xaxis.set_visible(False)
     for s in ["top", "right", "bottom"]:
         ax.spines[s].set_visible(False)
-    ax.spines["left"].set_color("#999999")
+    ax.spines["left"].set_color(INK)
     ax.tick_params(axis="y", length=0)
     fig.text(0.01, 0.97, f"Five sites carry {n['top5_share']:.0%} of the expected annual wildfire cost",
              fontsize=9.6, color=INK, fontweight="bold", va="top")
@@ -268,10 +270,9 @@ def concentration_chart(n: dict) -> Image:
 # ---------------------------------------------------------------- pages
 def footer(canvas, doc) -> None:
     canvas.saveState()
-    canvas.setFont("DV", 7.5)
-    canvas.setFillColor(colors.HexColor(MUTED))
-    canvas.drawString(0.8 * inch, 0.5 * inch, "California data centers and wildfire: project summary")
-    canvas.drawRightString(letter[0] - 0.8 * inch, 0.5 * inch, f"Page {doc.page}")
+    canvas.setFont(FONT, 9)
+    canvas.setFillColor(colors.HexColor(INK))
+    canvas.drawCentredString(letter[0] / 2, 0.5 * inch, str(doc.page))
     canvas.restoreState()
 
 
@@ -292,11 +293,11 @@ def three_numbers(n: dict) -> Table:
     t = Table([row], colWidths=[2.3 * inch] * 3)
     t.setStyle(TableStyle([
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor(SHADE)),
-        ("LINEBEFORE", (1, 0), (-1, -1), 2, colors.white),
-        ("TOPPADDING", (0, 0), (-1, -1), 8),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 9),
-        ("LEFTPADDING", (0, 0), (-1, -1), 8),
+        ("LINEABOVE", (0, 0), (-1, 0), 0.6, colors.HexColor(INK)),
+        ("LINEBELOW", (0, 0), (-1, -1), 0.6, colors.HexColor(INK)),
+        ("TOPPADDING", (0, 0), (-1, -1), 6),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
+        ("LEFTPADDING", (0, 0), (-1, -1), 4),
         ("RIGHTPADDING", (0, 0), (-1, -1), 8),
     ]))
     return t
@@ -308,19 +309,15 @@ def build(n: dict) -> list:
 
     # ---- Title page
     st += [
-        Spacer(1, 1.7 * inch),
-        P("PORTFOLIO PROJECT", "kicker"),
-        P("Are California's Data Centers<br/>at Risk from Wildfire,<br/>and What Could It Cost?", "cover_title"),
-        P("Exposure to fire and utility power shutoffs, priced in dollars", "cover_subtitle"),
-        HRFlowable(width="18%", thickness=3, color=colors.HexColor(ACCENT), hAlign="LEFT", spaceBefore=4,
-                   spaceAfter=14),
-        P(f"{n['sites']} data centers  |  {n['mw_mid']:,.0f} MW of IT capacity  |  PG&E's service area and the "
-          f"Bay Area city utilities", "cover_meta"),
         Spacer(1, 2.6 * inch),
-        P(AUTHOR, "cover_name"),
+        P("Are California's Data Centers at Risk from Wildfire,<br/>and What Could It Cost?", "cover_title"),
+        P("Exposure to fire and utility power shutoffs, priced in dollars", "cover_subtitle"),
+        P(f"{n['sites']} data centers, {n['mw_mid']:,.0f} MW of IT capacity, PG&E's service area and the "
+          f"Bay Area city utilities", "cover_meta"),
+        Spacer(1, 2.4 * inch),
+        P(AUTHOR, "cover_meta"),
         P(DATE, "cover_meta"),
-        Spacer(1, 6),
-        P(f'<a href="{REPO}" color="{ACCENT}">{REPO.replace("https://", "")}</a>', "cover_meta"),
+        P(f'<a href="{REPO}">{REPO.replace("https://", "")}</a>', "cover_meta"),
         PageBreak(),
     ]
 
@@ -475,7 +472,7 @@ def build(n: dict) -> list:
           f"({usd(n['shutoff_high'])} a year). It shows how large the cost could be, not how large it is likely "
           f"to be."),
         concentration_chart(n),
-        P("Middle-case expected annual cost by site. Orange marks the five sites that carry most of the cost.",
+        P("Middle-case expected annual cost by site. Black marks the five sites that carry most of the cost.",
           "caption"),
     ]
     st += [
@@ -684,7 +681,7 @@ def build(n: dict) -> list:
           "data/raw/SOURCES.md.", "caption"),
         KeepTogether([
             P("Appendix C. Project files", "h1"),
-            P(f'Repository: <a href="{REPO}" color="{ACCENT}">{REPO.replace("https://", "")}</a>. Every result '
+            P(f'Repository: <a href="{REPO}">{REPO.replace("https://", "")}</a>. Every result '
               f'in this summary can be rebuilt from public data by running the scripts in order.'),
             grid(files, [2.7, 4.0]),
         ]),

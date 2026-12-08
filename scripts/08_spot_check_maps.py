@@ -42,6 +42,7 @@ SPOT_CHECK_SITES = ["S013", "S007", "S036", "S005", "S064"]
 VIEWS = {"close": (1200, 2000), "wide": (5500, 2000)}  # half width in meters, pixels
 ACCENT = "#e8590c"
 FHSZ_COLORS = {"Moderate": "#ffd43b", "High": "#ff922b", "Very High": "#e03131"}
+plt.rcParams.update({"font.family": "Times New Roman", "text.parse_math": False})
 
 
 def load_psps_module():
@@ -165,7 +166,7 @@ def main() -> None:
             draw(ax, img, bbox, r, layers, rings)
             ax.set_title(f"{view} view ({2 * VIEWS[view][0] / 1000:.1f} km across)", fontsize=10)
         fig.legend(handles=legend, loc="lower center", ncol=5, fontsize=9, frameon=False)
-        fig.suptitle(summary_text(r), fontsize=9.5, family="monospace", x=0.01, ha="left", y=0.995)
+        fig.suptitle(summary_text(r), fontsize=10.5, x=0.01, ha="left", y=0.995)
         fig.text(0.99, 0.005, "Photo: USGS/USDA NAIP via The National Map", ha="right", fontsize=7)
         fig.subplots_adjust(left=0.01, right=0.99, top=0.86, bottom=0.08, wspace=0.02)
         fig.savefig(OUT / f"{sid}.png", dpi=110)
